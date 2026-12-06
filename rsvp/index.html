@@ -56,24 +56,32 @@ nav a,.back{display:inline-block;padding:.85rem .45rem}
 .sub{margin:.9rem auto 1.8rem;max-width:26rem}
 #notice{margin:1rem auto;max-width:25rem}
 h2[tabindex="-1"]:focus{outline:none}
-#compose,#dinner,#dinnerSaved{padding-top:clamp(1.4rem,5svh,3.8rem)}
+#compose,#dinner,#dinnerSaved,#request,#requested{padding-top:clamp(1.4rem,5svh,3.8rem)}
 .supper{display:block;width:clamp(10rem,22vw,14rem);height:auto;margin:0 auto 1.15rem}
 #compose .north{display:block;color:#fff2b1;font-size:2rem;margin:1rem auto 1.4rem}
-:is(#book,#compose,#dinner,#dinnerSaved) h2{font-weight:400;letter-spacing:-.045em;line-height:1.08;font-size:clamp(2.35rem,8vw,3.5rem)}
-:is(#compose,#dinner,#dinnerSaved) .sub{margin:.65rem auto 1.8rem;font-size:1.04rem}
+:is(#book,#compose,#dinner,#dinnerSaved,#request,#requested) h2{font-weight:400;letter-spacing:-.045em;line-height:1.08;font-size:clamp(2.35rem,8vw,3.5rem)}
+:is(#compose,#dinner,#dinnerSaved,#request,#requested) .sub{margin:.65rem auto 1.8rem;font-size:1.04rem}
 #write,#dinnerForm{text-align:left;width:min(100%,24rem)}
-:is(#write,#dinnerForm) label:not(.trap){display:block;margin:1.35rem 0 0;line-height:1.4}
-:is(#write,#dinnerForm) :is(input:not([type=hidden]),textarea){
+:is(#write,#dinnerForm,#requestForm) label:not(.trap){display:block;margin:1.35rem 0 0;line-height:1.4}
+:is(#write,#dinnerForm,#requestForm) :is(input:not([type=hidden]),textarea){
   border:0;border-bottom:1px solid #ffffff85;border-radius:0;
   padding:.48rem 0;min-height:2.65rem;font-size:1.12rem;line-height:1.45;caret-color:#fff3b0
 }
-:is(#write,#dinnerForm) :is(input,textarea):focus-visible{outline:none;border-color:#fff9de;box-shadow:0 1px 0 #fff9de}
-:is(#write,#dinnerForm) textarea{resize:none;overflow:hidden}
-:is(#write,#dinnerForm) textarea::placeholder{font-size:1rem;opacity:.75}
+:is(#write,#dinnerForm,#requestForm) :is(input,textarea):focus-visible{outline:none;border-color:#fff9de;box-shadow:0 1px 0 #fff9de}
+:is(#write,#dinnerForm,#requestForm) textarea{resize:none;overflow:hidden}
+:is(#write,#dinnerForm,#requestForm) textarea::placeholder{font-size:1rem;opacity:.75}
 #write #message{min-height:4.4rem}
 #write small{display:block;text-align:center;line-height:1.5;font-size:.95rem;margin:1.35rem 0}
-:is(#write,#dinnerForm) .primary{display:block;width:auto;min-height:2.85rem;margin:1.8rem auto 0;padding:.7rem 1.6rem;background:#fff9de;color:var(--blue);border:0;border-radius:2rem;font-weight:400;font-size:1.04rem}
-:is(#write,#dinnerForm) .primary:hover{background:white}
+:is(#write,#dinnerForm,#requestForm) .primary{display:block;width:auto;min-height:2.85rem;margin:1.8rem auto 0;padding:.7rem 1.6rem;background:#fff9de;color:var(--blue);border:0;border-radius:2rem;font-weight:400;font-size:1.04rem}
+:is(#write,#dinnerForm,#requestForm) .primary:hover{background:white}
+#requestLink{display:inline-block;padding:.85rem .6rem;font-size:.94rem}
+#request,#requested{padding-top:clamp(3rem,12svh,8rem)}
+.twin{display:block;width:6rem;margin:0 auto 1.6rem;color:#fff9de}
+:is(#request,#requested) .sub{max-width:21rem;line-height:1.5;text-wrap:pretty;margin:1rem auto 2rem}
+#requestForm{text-align:left;max-width:21rem}
+#requestForm textarea{min-height:4.5rem}
+#request .back,#requested .back{font-size:.9rem;margin-top:.6rem;text-decoration:none}
+#request .back:hover,#requested .back:hover{text-decoration:underline}
 #dinner .back{margin-top:.45rem}
 #compose nav{margin-top:.6rem}
 body.reading #landscape{height:clamp(185px,27svh,310px)}
@@ -92,7 +100,7 @@ figure:focus{outline:none}figure:focus .mark{transform:scale(1.55)}
 figcaption{margin-top:.9rem;font-size:1rem;color:#fff8ec}
 blockquote{font-size:clamp(1.2rem,2.3vw,1.55rem);line-height:1.48;letter-spacing:-.015em;text-wrap:pretty;white-space:pre-wrap}
 nav{flex-wrap:wrap;align-items:center}
-@media(forced-colors:active){:is(#write,#dinnerForm) :is(input,textarea):focus-visible{outline:2px solid Highlight}}
+@media(forced-colors:active){:is(#write,#dinnerForm,#requestForm) :is(input,textarea):focus-visible{outline:2px solid Highlight}}
 .trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 @media(max-width:560px){#landscape{height:clamp(205px,32svh,300px);margin-bottom:1.2rem}.details{gap:.55rem}#rsvp{margin-top:2.4rem}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
@@ -156,6 +164,26 @@ nav{flex-wrap:wrap;align-items:center}
 <h2 id="answer" tabindex="-1"></h2><p class="sub" id="ack"></p>
 <div class="narrow"><a href="#guestbook" class="primary">Leave a note</a></div>
 <nav><a href="#dinner">Dietary restrictions</a><button class="link" id="change">Change RSVP</button></nav>
+<a id="requestLink" href="#plus-one" hidden>Request a plus one</a>
+</section>
+<section id="request" hidden>
+<svg class="twin" viewBox="0 0 96 60" fill="currentColor" aria-hidden="true"><path id="pairOfStars" d="M33 0Q36 26 60 30Q36 33 33 60Q30 33 6 30Q30 26 33 0M77 8Q79 20 90 22Q79 24 77 37Q75 24 64 22Q75 20 77 8"/></svg>
+<h2 tabindex="-1">Request a plus one</h2>
+<p class="sub">We’re keeping things small in Marfa. Let us know who you’d like to bring and we’ll get back to you.</p>
+<form id="requestForm" action="https://purple-rsvp-yes-no.markmurdock11.chatgpt.site/api/plus-one" method="post">
+<input type="hidden" name="receipt">
+<label for="guests">Guest names</label>
+<textarea id="guests" name="guests" rows="2" autocomplete="off" maxlength="1010" required placeholder="One name per line" aria-describedby="requestHint"></textarea>
+<span id="requestHint" style="display:block;margin-top:.65rem;font-size:.88rem">Sent privately to Mark and Emma.</span>
+<button class="primary" type="submit">Send request</button>
+</form>
+<a href="#" class="back">← Back to RSVP</a>
+</section>
+<section id="requested" hidden>
+<svg class="twin" viewBox="0 0 96 60" fill="currentColor" aria-hidden="true"><use href="#pairOfStars"/></svg>
+<h2 tabindex="-1">Request sent</h2>
+<p class="sub">Your RSVP is in. We’ll reach out separately to confirm who can join you.</p>
+<a href="#" class="back">← Back to RSVP</a>
 </section>
 <section id="book" hidden>
 <h2 tabindex="-1">Guestbook</h2>
@@ -239,6 +267,8 @@ nav{flex-wrap:wrap;align-items:center}
 const $=id=>document.getElementById(id);
 const endpoint=['kram.bio','www.kram.bio'].includes(location.hostname)?'https://purple-rsvp-yes-no.markmurdock11.chatgpt.site':location.origin;
 const rsvp=$('rsvp'),write=$('write'),dinnerForm=$('dinnerForm');
+const requestForm=$('requestForm');
+requestForm.action=endpoint+'/api/plus-one';
 dinnerForm.action=endpoint+'/api/dinner';
 rsvp.action=endpoint+'/api/rsvp';write.action=endpoint+'/api/notes';
 let state={},feed=null,canFetch=endpoint===location.origin,busy=false,sequence=0,selected=null;
@@ -247,7 +277,7 @@ if(state.posted&&!state.noteKey)state.noteKey=state.receipt;
 function save(){try{sessionStorage.setItem('wedding',JSON.stringify(state))}catch{}}
 function notice(msg=''){$('notice').textContent=msg;$('notice').hidden=!msg}
 function page(id){
-  for(const key of ['invite','thanks','book','compose','dinner','dinnerSaved'])$(key).hidden=key!==id;
+  for(const key of ['invite','thanks','book','compose','dinner','dinnerSaved','request','requested'])$(key).hidden=key!==id;
   document.body.classList.toggle('reading',id==='book');
   $('landscape').hidden=id!=='invite'&&id!=='book';
   const skip=document.querySelector('.skip');
@@ -267,6 +297,8 @@ function home(){
   const yes=state.answer==='Yes';
   $('answer').textContent=yes?'See you in Marfa!':'We’ll miss you!';
   $('ack').textContent=yes?'October 2, 2027. We can’t wait.':'Thanks for letting us know. We’ll be thinking of you.';
+  $('requestLink').hidden=!yes;
+  $('requestLink').textContent=state.requestSent?'Update plus-one request':'Request a plus one';
   page('thanks');
 }
 function fitField(field){
@@ -337,6 +369,7 @@ function result(code){
   notice(({'invalid-email':'Please enter a valid email address.',expired:'Enter your email to post your note.',hidden:'The hosts have hidden this note.','invalid-note':'Add your name and a note without email addresses.'})[code]||'Please try again.');
 }
 function answered(answer,receipt){
+  requestForm.reset();delete state.requestSent;delete state.requestPending;
   state.answer=answer;state.receipt=receipt;
   if(state.pendingName){state.rsvpName=state.pendingName;delete state.pendingName}
   if(!$('dietary').value&&!$('other').value)$('dinnerName').value=state.rsvpName||'';
@@ -365,9 +398,27 @@ function dinnerResult(code){
   notice(code==='dinner-email'?'Please enter your RSVP email.':code==='dinner-invalid'?
     'Add your name and at least one detail for us.':'We couldn’t confirm the save. Please try again.');
 }
+function requestPage(){
+  if(state.answer!=='Yes'||!state.receipt){home();notice('RSVP Yes first to request a plus one.');return}
+  requestForm.elements.receipt.value=state.receipt;
+  page('request');
+  $('request').querySelector('h2').textContent=state.requestSent?'Update your request':'Request a plus one';
+  $('request').querySelector('.sub').textContent=state.requestSent?
+    'Please include everyone you’d still like to bring. We’ll use your latest list.':
+    'We’re keeping things small in Marfa. Let us know who you’d like to bring and we’ll get back to you.';
+  fitFields();
+}
+function requestSent(){
+  requestForm.reset();requestForm.elements.receipt.value='';
+  delete state.requestPending;state.requestSent=true;save();
+  history.replaceState(null,'','#requested');page('requested');
+}
 function route(){
   const [key,receipt]=location.hash.slice(1).split('/');
   if(key==='sky-view'||key==='invite'){page('invite');if(key==='invite')$(state.answer?'savedLink':'rsvp').querySelector('a,input').focus();return}
+  if(key==='plus-one'){requestPage();return}
+  if(key==='requested'&&state.answer==='Yes'&&(state.requestSent||state.requestPending)){requestSent();return}
+  if(key==='request-error'){delete state.requestPending;save();history.replaceState(null,'','#plus-one');requestPage();notice('We couldn’t save your request. Check the names or submit your RSVP again.');return}
   if(key==='dinner'){dinner();return}
   if(key.startsWith('dinner-')){dinnerResult(key);return}
   if(key==='entries'){book();$('entries').focus();return}
@@ -391,6 +442,12 @@ async function send(form,data){
     data.set('format','json');
     const res=await fetch(form.action,{method:'POST',body:data,credentials:'omit',signal:AbortSignal.timeout(15000)});
     const body=await res.json();
+    if(form===requestForm){
+      if(res.ok&&body.ok===true){requestSent();return}
+      if(body.error==='receipt'){home();notice('Please use Change RSVP to reply Yes again, then resend your request.');return}
+      notice(body.error==='invalid'?'Enter up to ten names, one per line, with up to 100 characters each.':'We couldn’t save your request. Please try again.');
+      return;
+    }
     if(form===dinnerForm){dinnerResult(body.state||'dinner-error');return}
     if(form===rsvp){
       if(!res.ok||!body.receipt){notice(body.error==='invalid-name'?'Enter your name.':body.error==='invalid'?'Enter a valid email address.':'Couldn’t save your RSVP. Please try again.');return}
@@ -406,6 +463,16 @@ rsvp.onsubmit=e=>{
   state.pendingName=name;save();
   if(!canFetch)return;
   e.preventDefault();const data=new URLSearchParams(new FormData(rsvp));data.set('answer',e.submitter.value);send(rsvp,data);
+};
+requestForm.onsubmit=e=>{
+  const names=$('guests').value.split(/\r?\n/).map(n=>n.trim()).filter(Boolean);
+  if(busy){e.preventDefault();return}
+  if(!names.length||names.length>10||names.some(n=>n.length>100||/[\x00-\x1f\x7f]/.test(n))){
+    e.preventDefault();notice('Enter up to ten names, one per line, with up to 100 characters each.');
+    $('guests').focus();return;
+  }
+  if(!canFetch){state.requestPending=true;save();return}
+  e.preventDefault();send(requestForm,new URLSearchParams(new FormData(requestForm)));
 };
 dinnerForm.onsubmit=e=>{
   if(busy){e.preventDefault();return}
