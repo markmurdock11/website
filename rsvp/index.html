@@ -24,7 +24,7 @@ p{line-height:1.45}
 .skip{position:absolute;left:-9999px}.skip:focus{left:1rem;top:1rem;z-index:4;background:var(--blue);padding:.6rem}
 #sky{width:100%;height:100%;display:block}
 #stars{position:absolute;inset:0;pointer-events:none}
-.star{position:absolute;pointer-events:auto;transform:translate(-50%,-50%);border:0;background:transparent;width:32px;height:32px;min-height:0;padding:0;display:grid;place-items:center;color:white;filter:drop-shadow(0 0 4px #ffc77b)}
+.star{position:absolute;pointer-events:auto;transform:translate(-50%,-50%);border:0;background:transparent;width:44px;height:44px;min-height:0;padding:0;display:grid;place-items:center;color:white;filter:drop-shadow(0 0 4px #ffc77b)}
 .star span{display:block;width:17px;height:17px;background:#fff8c9;clip-path:polygon(50% 0,59% 40%,100% 50%,59% 60%,50% 100%,41% 60%,0 50%,41% 40%);animation:pulse 4s ease-in-out infinite}
 .star:is(:hover,:focus-visible) span{animation:none;transform:scale(1.6)}
 @keyframes pulse{50%{transform:scale(.7);opacity:.8}}
@@ -41,7 +41,8 @@ input::placeholder,textarea::placeholder{color:white;opacity:.88}
 textarea{resize:vertical;min-height:8rem}
 button,.primary{cursor:pointer;font-weight:bold;touch-action:manipulation;min-height:3.25rem}
 button:disabled{opacity:.65;cursor:wait}
-.pair{display:flex;gap:1rem}.pair button{flex:1;font-size:1.16rem}
+.pair{display:flex;gap:1rem}.pair button{flex:1;font-size:1.16rem;font-weight:400;border-radius:3rem}
+#invite nav{font-size:.94rem}#editInfo{margin:1rem auto;max-width:20rem}#cancelEdit{font-size:.9rem}
 :focus-visible{outline:3px solid white;outline-offset:4px}
 a,.link{color:inherit;text-underline-offset:.26em;text-decoration-thickness:1px}
 .link{border:0;text-decoration:underline;padding:.8rem .5rem;min-height:2.8rem;font-weight:400}
@@ -50,7 +51,7 @@ nav a,.back{display:inline-block;padding:.85rem .45rem}
 .primary{display:inline-block;color:var(--blue);background:white;text-decoration:none;text-align:center;width:100%}
 @media(hover:hover){.pair button:hover{background:white;color:var(--blue)}a:hover,.link:hover{text-decoration-thickness:2px}.primary:hover{background:#fff4d0}}
 #thanks{padding-top:clamp(2.8rem,10svh,7rem)}
-.stamp{display:block;width:8rem;margin:0 auto 1.8rem;animation:land .42s ease-out}
+.stamp{display:block;width:8rem;margin:0 auto 1.8rem}.just-saved .stamp{animation:land .42s ease-out}
 .stamp svg{width:100%;height:auto;display:block}
 @keyframes land{from{opacity:0;transform:rotate(9deg) scale(1.2)}}
 .sub{margin:.9rem auto 1.8rem;max-width:26rem}
@@ -61,7 +62,7 @@ h2[tabindex="-1"]:focus{outline:none}
 #compose .north{display:block;color:#fff2b1;font-size:2rem;margin:1rem auto 1.4rem}
 :is(#book,#compose,#dinner,#dinnerSaved,#request,#requested) h2{font-weight:400;letter-spacing:-.045em;line-height:1.08;font-size:clamp(2.35rem,8vw,3.5rem)}
 :is(#compose,#dinner,#dinnerSaved,#request,#requested) .sub{margin:.65rem auto 1.8rem;font-size:1.04rem}
-#write,#dinnerForm{text-align:left;width:min(100%,24rem)}
+#write,#dinnerForm,#requestForm{text-align:left;width:min(100%,24rem)}
 :is(#write,#dinnerForm,#requestForm) label:not(.trap){display:block;margin:1.35rem 0 0;line-height:1.4}
 :is(#write,#dinnerForm,#requestForm) :is(input:not([type=hidden]),textarea){
   border:0;border-bottom:1px solid #ffffff85;border-radius:0;
@@ -70,7 +71,36 @@ h2[tabindex="-1"]:focus{outline:none}
 :is(#write,#dinnerForm,#requestForm) :is(input,textarea):focus-visible{outline:none;border-color:#fff9de;box-shadow:0 1px 0 #fff9de}
 :is(#write,#dinnerForm,#requestForm) textarea{resize:none;overflow:hidden}
 :is(#write,#dinnerForm,#requestForm) textarea::placeholder{font-size:1rem;opacity:.75}
-#compose h2{font-size:clamp(2.8rem,10vw,4.25rem);letter-spacing:-.055em}
+#compose h2,#thanks h2,#dinner h2,#dinnerSaved h2,#request h2,#requested h2{font-size:clamp(2.65rem,9vw,4rem);letter-spacing:-.055em;line-height:1.06;font-weight:400;text-wrap:balance}
+#thanks .sub,#dinnerSaved .sub,#requested .sub{max-width:23rem;text-wrap:pretty;margin:1rem auto 2rem;font-size:1.07rem}
+#thanks .book-links{margin:0;display:flex;align-items:center}
+#thanks nav{margin:.8rem auto 0;font-size:.95rem;gap:0 .65rem;max-width:25rem}
+#thanks #change,#cancelEdit,.return-link{display:inline-block;min-height:44px;padding:.85rem .65rem;font-size:.875rem;text-decoration:none}
+#thanks #change:hover,#cancelEdit:hover,.return-link:hover{text-decoration:underline}
+#night{display:block;width:min(100%,19rem);height:auto;margin:0 auto 2rem}
+#dinnerSaved,#requested{padding-top:clamp(3.6rem,13svh,9rem)}
+#dinnerSaved nav,#requested nav{flex-direction:column;gap:0;font-size:.9rem}
+#dinnerSaved .return-link,#requested .return-link{border-radius:2rem;background:#fff9de;color:var(--blue);padding:.8rem 1.5rem;font-size:1rem}
+#dinnerSaved .return-link:hover,#requested .return-link:hover{background:white;text-decoration:none}
+#dinner .back{font-size:.875rem;text-decoration:none}
+#dinner .back:hover{text-decoration:underline}
+#dinnerForm label:not(.trap),#requestForm label:not(.trap){font-size:.875rem;margin-top:1.25rem}
+#dinnerForm :is(input,textarea),#requestForm textarea{font-size:1.06rem;padding:.35rem 0}
+#dinnerForm #dietary,#requestForm #guests{font-size:clamp(1.32rem,4.9vw,1.55rem);line-height:1.36;letter-spacing:-.018em;padding:.45rem 0 .8rem;min-height:5.2rem}
+#dietary::placeholder,#guests::placeholder,#other::placeholder{color:#c7c2e3}
+#dinnerForm #dietary::placeholder,#requestForm #guests::placeholder,#dinnerForm #other::placeholder{font:inherit;letter-spacing:inherit;opacity:1}
+#dinnerForm .primary,#requestForm .primary{font-size:1.12rem;min-height:3rem;padding-inline:1.85rem}
+#publicNotice,#requestHint{color:#f0edff}
+#notice{font-size:.96rem;text-wrap:pretty;overflow-wrap:anywhere}
+#book #notice{color:#fff2b1}
+#notice:focus{outline:none}
+#guestLights{display:block;margin:0 auto 1.6rem;width:min(100%,16rem);height:5rem;overflow:visible}
+@keyframes kindle{0%{transform:scale(.6);opacity:.25}40%{transform:scale(2.4);opacity:1}100%{transform:scale(1)}}
+.star.new-star{filter:drop-shadow(0 0 9px #ffe176)}
+.star.new-star span{animation:kindle 1.8s ease-out both}
+blockquote,figcaption{overflow-wrap:anywhere}
+@media(max-width:370px){#thanks h2,#request h2,#requested h2,#dinnerSaved h2{font-size:2.3rem}}
+@media(prefers-reduced-motion:reduce){.star.new-star span{transform:scale(1.4)}}
 #compose .sub{font-size:clamp(.96rem,2vw,1.08rem);margin:.65rem auto clamp(1.8rem,5svh,3rem)}
 #write label:not(.trap){font-size:.88rem;margin-top:1.25rem}
 #write #message{min-height:5.7rem;font-size:clamp(1.32rem,4.9vw,1.55rem);line-height:1.36;letter-spacing:-.018em;padding:.25rem 0 1rem}
@@ -82,11 +112,10 @@ h2[tabindex="-1"]:focus{outline:none}
 #compose .secondary a{display:inline-block;padding:.8rem .45rem}
 :is(#write,#dinnerForm,#requestForm) .primary{display:block;width:auto;min-height:2.85rem;margin:1.8rem auto 0;padding:.7rem 1.6rem;background:#fff9de;color:var(--blue);border:0;border-radius:2rem;font-weight:400;font-size:1.04rem}
 :is(#write,#dinnerForm,#requestForm) .primary:hover{background:white}
-#requestLink{display:inline-block;padding:.85rem .6rem;font-size:.94rem}
+#requestLink{display:inline-block;padding:.85rem .45rem}
 #request,#requested{padding-top:clamp(3rem,12svh,8rem)}
 .twin{display:block;width:6rem;margin:0 auto 1.6rem;color:#fff9de}
 :is(#request,#requested) .sub{max-width:21rem;line-height:1.5;text-wrap:pretty;margin:1rem auto 2rem}
-#requestForm{text-align:left;max-width:21rem}
 #requestForm textarea{min-height:4.5rem}
 #request .back,#requested .back{font-size:.9rem;margin-top:.6rem;text-decoration:none}
 #request .back:hover,#requested .back:hover{text-decoration:underline}
@@ -119,7 +148,7 @@ nav{flex-wrap:wrap;align-items:center}
 <main>
 <section id="invite">
 <h1>Marriage and Such</h1>
-<p class="details"><span>Marfa, Texas</span> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 196 186" role="img" aria-labelledby="map-title">
+<p class="details"><span>Marfa, Texas</span> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 196 186" aria-hidden="true">
   <title id="map-title">Marfa, Texas</title>
   <g fill="none" stroke="#fff" stroke-linejoin="round" stroke-linecap="round">
     <path stroke-width="6" d="M56.4 6.1H99V37.8C102 38 102 41.7 105 40.4L109 40.5Q110 45 113 43.6L120 45.8Q124 43 129 49Q132 46 139 51L142 48Q144 50 147 49.7L150 52Q154 48 159 49L166 47.8Q170 48.6 171 51L178 54.4L182.5 54V80C186 83 185 88 188.5 92.5Q191 98 187 103Q186 107 187 110L184.3 117L175.8 120L172.7 116.5L169 119.5L171 123.5Q165 132 155 135L149 135.8L149.5 138Q138 143 135 157Q132 167 138 178L134 179.5Q131 176 124 177C121 173 114 174 111 169L107 160Q107 152 101 148Q99 143 95 141L90 129Q89 125 84 122L79 116.7L68 115Q62 115 59.5 121L56 128Q55 131 51 128L40 122Q33.7 118 33.5 110L29 101.5L23 98Q17 91 12 88L6 80H56.3Z"/>
@@ -127,14 +156,16 @@ nav{flex-wrap:wrap;align-items:center}
   </g>
 </svg> <time datetime="2027-10-02">October 2, 2027</time></p>
 <form id="rsvp" aria-label="RSVP" action="https://purple-rsvp-yes-no.markmurdock11.chatgpt.site/api/rsvp" method="post">
-<h2 class="kicker">RSVP</h2>
+<h2 class="kicker" id="replyHeading" tabindex="-1">RSVP</h2>
+<p id="editInfo" hidden></p>
 <input id="rsvpName" name="name" type="text" autocomplete="name" enterkeyhint="next" placeholder="Your name" aria-label="Your name" maxlength="100" required>
 <input name="email" type="email" autocomplete="email" autocapitalize="none" placeholder="Email address" aria-label="Email address" maxlength="254" required>
 <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
 <div class="pair" role="group" aria-label="Will you attend?"><button name="answer" value="Yes">Yes</button><button name="answer" value="No">No</button></div>
+<a href="#" id="cancelEdit" hidden>← Keep my RSVP</a>
 </form>
 <p id="savedLink" style="margin-top:2rem" hidden><a href="#">View your RSVP</a></p>
-<nav><a href="#guestbook">Leave a note</a><a href="#dinner">Dietary restrictions</a></nav>
+<nav><a href="#guestbook">Leave a note</a><a href="#dinner" class="forDinner">Dietary restrictions</a></nav>
 </section>
 <section id="thanks" hidden>
 <div class="stamp"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 224" role="img" aria-label="Marfa, Texas · October 2, 2027">
@@ -169,29 +200,30 @@ nav{flex-wrap:wrap;align-items:center}
 <path d="M56.5 6H99V38C108 41 110 45 121 45Q125 44 129 49Q133 46 138 51L142 49Q147 49 151 52Q162 45 171 51L182.5 54V80Q193 95 187 105L184 117L173 119Q169 118 170 124Q164 132 149 136C136 143 129 161 138 178Q125 180 112 170L104 151Q91 136 88 125C81 117 77 114 65 116Q61 117 58 125L54 129L41 123Q34 118 33 110L29 102Q16 94 6 80H56.5Z" fill="none" stroke="white" stroke-linejoin="round" stroke-width="4"/>
 <circle cx="42.8" cy="107.4" r="7.5"/>
 </g></g></svg></div>
+<canvas id="night" width="960" height="420" aria-hidden="true" hidden></canvas>
 <h2 id="answer" tabindex="-1"></h2><p class="sub" id="ack"></p>
-<div class="narrow"><a href="#guestbook" class="primary">Leave a note</a></div>
-<nav><a href="#dinner">Dietary restrictions</a><button class="link" id="change">Change RSVP</button></nav>
-<a id="requestLink" href="#plus-one" hidden>Request a plus one</a>
+<div class="book-links"><a href="#note" class="leave">Leave a note</a></div>
+<nav aria-label="Wedding details"><a href="#guestbook">Guestbook</a><a href="#dinner" class="forDinner">Dietary restrictions</a><a id="requestLink" href="#plus-one" hidden>Request a plus one</a></nav>
+<a href="#change" id="change">← Change RSVP</a>
 </section>
 <section id="request" hidden>
-<svg class="twin" viewBox="0 0 96 60" fill="currentColor" aria-hidden="true"><path id="pairOfStars" d="M33 0Q36 26 60 30Q36 33 33 60Q30 33 6 30Q30 26 33 0M77 8Q79 20 90 22Q79 24 77 37Q75 24 64 22Q75 20 77 8"/></svg>
+<svg id="guestLights" viewBox="0 0 256 80" aria-hidden="true"></svg>
 <h2 tabindex="-1">Request a plus one</h2>
-<p class="sub">We’re keeping things small in Marfa. Let us know who you’d like to bring and we’ll get back to you.</p>
+<p class="sub">We’re keeping things small in Marfa. We’ll be in touch to confirm who can join you.</p>
 <form id="requestForm" action="https://purple-rsvp-yes-no.markmurdock11.chatgpt.site/api/plus-one" method="post">
 <input type="hidden" name="receipt">
-<label for="guests">Guest names</label>
-<textarea id="guests" name="guests" rows="2" autocomplete="off" maxlength="1010" required placeholder="One name per line" aria-describedby="requestHint"></textarea>
+<label for="guests">Additional guests · one name per line</label>
+<textarea id="guests" name="guests" rows="2" autocomplete="off" maxlength="1010" required placeholder="Who would you like to bring?" aria-describedby="requestHint"></textarea>
 <span id="requestHint" style="display:block;margin-top:.65rem;font-size:.88rem">Sent privately to Mark and Emma.</span>
 <button class="primary" type="submit">Send request</button>
 </form>
 <a href="#" class="back">← Back to RSVP</a>
 </section>
 <section id="requested" hidden>
-<svg class="twin" viewBox="0 0 96 60" fill="currentColor" aria-hidden="true"><use href="#pairOfStars"/></svg>
+<svg class="twin" viewBox="0 0 96 60" fill="currentColor" aria-hidden="true"><path d="M33 0Q36 26 60 30Q36 33 33 60Q30 33 6 30Q30 26 33 0M77 8Q79 20 90 22Q79 24 77 37Q75 24 64 22Q75 20 77 8"/></svg>
 <h2 tabindex="-1">Request sent</h2>
-<p class="sub">Your RSVP is in. We’ll reach out separately to confirm who can join you.</p>
-<a href="#" class="back">← Back to RSVP</a>
+<p class="sub">Your spot is saved. We’ll confirm any additional guests with you directly.</p>
+<nav><a href="#" class="return-link">Back to RSVP</a><a href="#plus-one">Update request</a></nav>
 </section>
 <section id="book" hidden>
 <h2 tabindex="-1">Guestbook</h2>
@@ -215,7 +247,7 @@ nav{flex-wrap:wrap;align-items:center}
 <button id="publish" class="primary" type="submit">Post note</button>
 </form>
 <button class="link" id="remove" hidden>Remove my note</button>
-<p class="secondary"><a href="#dinner">Send dietary details privately</a></p>
+<p class="secondary forDinner"><a href="#dinner" id="noteDinner">Send dietary details privately</a></p>
 <nav><a href="#guestbook">Guestbook</a><a href="#">Back to RSVP</a></nav>
 </section>
 <section id="dinner" hidden>
@@ -234,21 +266,21 @@ nav{flex-wrap:wrap;align-items:center}
   </g>
 </svg>
 <h2 tabindex="-1">Dinner</h2>
-<p class="sub">Just for Mark and Emma</p>
+<p class="sub">Shared privately with Mark and Emma.</p>
 <form id="dinnerForm" action="https://purple-rsvp-yes-no.markmurdock11.chatgpt.site/api/dinner" method="post">
 <input type="hidden" name="receipt"><input type="hidden" name="submission">
 <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+<label for="dietary">Allergies or dietary restrictions</label>
+<textarea id="dietary" name="dietary" rows="2" maxlength="800" autocomplete="off" placeholder="Tell us what each guest needs."></textarea>
+<label for="other">Anything else?</label>
+<textarea id="other" name="other" rows="1" maxlength="800" autocomplete="off" placeholder="Optional"></textarea>
 <label for="dinnerName">Your name</label>
 <input id="dinnerName" name="name" autocomplete="name" maxlength="100" required>
-<div id="dinnerContact"><label for="dinnerEmail">RSVP email</label>
+<div id="dinnerContact"><label for="dinnerEmail">Your email</label>
 <input id="dinnerEmail" type="email" name="email" autocomplete="email" maxlength="254"></div>
-<label for="dietary">Allergies or dietary restrictions</label>
-<textarea id="dietary" name="dietary" rows="1" maxlength="800" placeholder="Include your plus-one’s needs, too."></textarea>
-<label for="other">Anything else?</label>
-<textarea id="other" name="other" rows="1" maxlength="800" placeholder="Optional"></textarea>
 <button class="primary" type="submit">Send privately</button>
 </form>
-<a href="#" class="back">Back to RSVP</a>
+<a href="#" class="back dinnerReturn">← Back to RSVP</a>
 </section>
 <section id="dinnerSaved" hidden>
 <svg class="supper" viewBox="0 0 240 94" fill="none" aria-hidden="true">
@@ -258,18 +290,19 @@ nav{flex-wrap:wrap;align-items:center}
     </linearGradient>
     <linearGradient id="savedLine"><stop stop-color="white" stop-opacity="0"/><stop offset=".22" stop-color="white"/><stop offset=".78" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
   </defs>
-  <path d="M89 49a31 31 0 0 1 62 0Z" fill="url(#savedSun)"/>
+  <circle cx="120" cy="24" r="21" fill="url(#savedSun)"/>
+  <path d="M161 6Q162 14 169 15Q162 16 161 24Q160 16 153 15Q160 14 161 6M109 57h22v1h-22zm5 5h12v1h-12zm4 5h4v1h-4z" fill="#fff4cb"/>
   <path d="M4 49h232" stroke="url(#savedLine)" stroke-width="1.15"/>
   <g stroke="#fff4df" stroke-width="1.2">
     <path d="M51 55C2 63 42 80 120 80s118-17 69-25"/>
     <path d="M78 55C45 60 65 68 120 68s75-8 42-13" opacity=".7"/>
   </g>
 </svg>
-<h2 tabindex="-1">Thank you!</h2>
-<p class="sub">We saved your details privately. Your RSVP is unchanged.</p>
-<nav><a href="#dinner">Send an update</a><a href="#">Back to RSVP</a></nav>
+<h2 tabindex="-1">Dinner details sent</h2>
+<p class="sub">Thank you. We’ve saved your details privately.</p>
+<nav><a href="#" class="return-link dinnerReturn">Back to RSVP</a><a href="#dinner" id="updateDinner">Send an update</a></nav>
 </section>
-<p id="notice" role="status" hidden></p>
+<p id="notice" role="status" tabindex="-1" hidden></p>
 <noscript>Turn on JavaScript to see your confirmation and sign the guestbook.</noscript>
 </main>
 <script>
@@ -284,8 +317,20 @@ let state={},feed=null,canFetch=endpoint===location.origin,busy=false,sequence=0
 try{state=JSON.parse(sessionStorage.getItem('wedding')||'{}')||{}}catch{}
 if(state.posted&&!state.noteKey)state.noteKey=state.receipt;
 function save(){try{sessionStorage.setItem('wedding',JSON.stringify(state))}catch{}}
-function notice(msg=''){$('notice').textContent=msg;$('notice').hidden=!msg}
+let active='invite',lightNewStar=false;
+function notice(msg=''){
+  const el=$('notice');
+  el.textContent=msg;el.hidden=!msg;
+  if(msg&&msg!=='Saving…'&&active!=='book'){
+    el.focus({preventScroll:true});el.scrollIntoView({block:'nearest'});
+  }
+}
 function page(id){
+  active=id;
+  const noticeAnchor={book:document.querySelector('#book h2'),invite:rsvp,compose:write,dinner:dinnerForm,request:requestForm}[id];
+  if(noticeAnchor)noticeAnchor.after($('notice'));else $(id).append($('notice'));
+  document.querySelectorAll('.forDinner').forEach(el=>el.hidden=state.answer==='No');
+  $('thanks').classList.remove('just-saved');
   for(const key of ['invite','thanks','book','compose','dinner','dinnerSaved','request','requested'])$(key).hidden=key!==id;
   document.body.classList.toggle('reading',id==='book');
   $('landscape').hidden=id!=='invite'&&id!=='book';
@@ -295,17 +340,30 @@ function page(id){
   if(id==='book')draw();
   document.querySelectorAll('.leave').forEach(a=>a.textContent=state.posted?'Edit my note':'Leave a note');
   notice();window.scrollTo(0,0);
-  const heading=$(id).querySelector('h2[tabindex]');if(heading)heading.focus({preventScroll:true});
+  const heading=$(id).querySelector('h2[tabindex]');if(heading&&id!=='invite')heading.focus({preventScroll:true});
   if(id==='invite'){
-    rsvp.hidden=!!state.answer;$('savedLink').hidden=!state.answer;
+    const editing=!!state.answer&&location.hash==='#change';
+    rsvp.hidden=!!state.answer&&!editing;$('savedLink').hidden=!rsvp.hidden;
+    $('editInfo').hidden=$('cancelEdit').hidden=!editing;
+    $('replyHeading').textContent=editing?'Change RSVP':'RSVP';
+    rsvp.elements.email.readOnly=editing&&!!state.rsvpEmail;
+    if(editing){
+      $('editInfo').textContent='You replied '+state.answer+'. '+(state.rsvpEmail?'Choose your new reply below.':'Use the same email to update your reply.');
+      $('rsvpName').value=state.rsvpName||'';
+      rsvp.elements.email.value=state.rsvpEmail||'';
+      $('replyHeading').focus();
+    }
     draw();
   }
 }
 function home(){
   if(!state.answer){page('invite');return}
   const yes=state.answer==='Yes';
-  $('answer').textContent=yes?'See you in Marfa!':'We’ll miss you!';
-  $('ack').textContent=yes?'October 2, 2027. We can’t wait.':'Thanks for letting us know. We’ll be thinking of you.';
+  document.querySelector('.stamp').hidden=!yes;
+  $('night').hidden=yes;
+  if(!yes)drawNight();
+  $('answer').textContent=yes?'See you in Marfa!':'We’ll miss you.';
+  $('ack').textContent=yes?'October 2, 2027. We can’t wait.':'Thanks for letting us know. A note from you would add a star to the Marfa sky.';
   $('requestLink').hidden=!yes;
   $('requestLink').textContent=state.requestSent?'Update plus-one request':'Request a plus one';
   page('thanks');
@@ -368,54 +426,81 @@ function book(){
 }
 function result(code){
   if(code==='posted'||code==='removed'){
+    const wasPosted=!!state.posted;
+    lightNewStar=code==='posted'&&!wasPosted;
     state.posted=code==='posted';state.needEmail=false;
     if(!state.posted){delete state.noteKey;delete state.message}
     save();feed=null;history.replaceState(null,'','#guestbook');book();
-    notice(state.posted?'Your note is in the guestbook.':'Your note was removed.');return;
+    notice(state.posted?(wasPosted?'Your note has been updated.':'Your note added a star over Marfa.'):'Your note was removed.');return;
   }
   if(code==='expired'||code==='invalid-email')state.needEmail=true;
   history.replaceState(null,'','#note');compose();
   notice(({'invalid-email':'Please enter a valid email address.',expired:'Enter your email to post your note.',hidden:'The hosts have hidden this note.','invalid-note':'Add your name and a note without email addresses.'})[code]||'Please try again.');
 }
 function answered(answer,receipt){
-  requestForm.reset();delete state.requestSent;delete state.requestPending;
-  state.answer=answer;state.receipt=receipt;
+  const email=state.pendingEmail||'';
+  const priorEmail=state.rsvpEmail||state.email?.trim().toLowerCase();
+  if(priorEmail&&email&&priorEmail!==email){
+    state={pendingName:state.pendingName};
+    dinnerForm.reset();dinnerForm.elements.submission.value='';write.reset();requestForm.reset();
+  }
+  if(answer==='No'){requestForm.reset();requestForm.elements.receipt.value='';delete state.requestSent}
+  delete state.requestPending;
+  state.answer=answer;state.receipt=receipt;state.rsvpEmail=email;
+  delete state.pendingEmail;
   if(state.pendingName){state.rsvpName=state.pendingName;delete state.pendingName}
   if(!$('dietary').value&&!$('other').value)$('dinnerName').value=state.rsvpName||'';
   if(!state.posted){state.noteKey=receipt;state.needEmail=false}
   save();history.replaceState(null,'',location.pathname);home();
+  $('thanks').classList.add('just-saved');
 }
+function dinnerLinks(){
+  const note=!!state.returnToNote;
+  document.querySelectorAll('.dinnerReturn').forEach(a=>{
+    a.href=note?'#note':'#';
+    a.textContent=(a.classList.contains('back')?'← ':'')+(note?'Back to your note':'Back to RSVP');
+  });
+}
+document.querySelectorAll('a[href="#dinner"]').forEach(a=>a.addEventListener('click',()=>{
+  if(a.id!=='updateDinner'){state.returnToNote=a.id==='noteDinner';save()}
+}));
 function dinner(forceEmail=false){
+  dinnerLinks();
+  $('dietary').placeholder=state.dinnerSent?'Whose details should we update?':'Tell us what each guest needs.';
+  dinnerForm.querySelector('button').textContent=state.dinnerSent?'Send private update':'Send privately';
   page('dinner');
-  const emailNeeded=forceEmail||!state.receipt||!state.answer;
+  const draftEmail=$('dinnerEmail').value.trim().toLowerCase();
+  const emailNeeded=forceEmail||!state.receipt||!state.answer||!!(draftEmail&&draftEmail!==state.rsvpEmail);
   $('dinnerContact').hidden=!emailNeeded;
   $('dinnerEmail').required=emailNeeded;
   $('dinnerEmail').disabled=!emailNeeded;
   dinnerForm.elements.receipt.value=emailNeeded?'':state.receipt;
   dinnerForm.elements.submission.value ||= crypto.randomUUID();
-  if(!$('dinnerEmail').value)$('dinnerEmail').value=rsvp.elements.email.value||state.email||'';
+  if(emailNeeded&&!$('dinnerEmail').value)$('dinnerEmail').value=state.rsvpEmail||rsvp.elements.email.value||state.email||'';
   if(!$('dinnerName').value)$('dinnerName').value=state.rsvpName||$('rsvpName').value.trim()||state.name||'';
   fitFields();
 }
 function dinnerResult(code){
+  delete state.dinnerPending;
   if(code==='dinner-saved'){
+    state.dinnerSent=true;save();dinnerLinks();
     dinnerForm.reset();dinnerForm.elements.submission.value='';
     dinnerForm.elements.receipt.value='';
     history.replaceState(null,'','#dinner-saved');page('dinnerSaved');return;
   }
-  history.replaceState(null,'','#dinner');dinner(code==='dinner-email');
+  save();history.replaceState(null,'','#dinner');dinner(code==='dinner-email');
   notice(code==='dinner-email'?'Please enter your RSVP email.':code==='dinner-invalid'?
     'Add your name and at least one detail for us.':'We couldn’t confirm the save. Please try again.');
 }
 function requestPage(){
   if(state.answer!=='Yes'||!state.receipt){home();notice('RSVP Yes first to request a plus one.');return}
   requestForm.elements.receipt.value=state.receipt;
-  page('request');
   $('request').querySelector('h2').textContent=state.requestSent?'Update your request':'Request a plus one';
   $('request').querySelector('.sub').textContent=state.requestSent?
     'Please include everyone you’d still like to bring. We’ll use your latest list.':
-    'We’re keeping things small in Marfa. Let us know who you’d like to bring and we’ll get back to you.';
-  fitFields();
+    'We’re keeping things small in Marfa. We’ll be in touch to confirm who can join you.';
+  requestForm.querySelector('button').textContent=state.requestSent?'Send updated request':'Send request';
+  page('request');drawGuests();fitFields();
 }
 function requestSent(){
   requestForm.reset();requestForm.elements.receipt.value='';
@@ -424,23 +509,33 @@ function requestSent(){
 }
 function route(){
   const [key,receipt]=location.hash.slice(1).split('/');
-  if(key==='sky-view'||key==='invite'){page('invite');if(key==='invite')$(state.answer?'savedLink':'rsvp').querySelector('a,input').focus();return}
+  if(key==='change'&&state.answer){page('invite');return}
+  if(key==='sky-view'||key==='invite'){page('invite');if(key==='invite')$(state.answer?'savedLink':'rsvp').querySelector('a,input:not([type=hidden])').focus();return}
   if(key==='plus-one'){requestPage();return}
-  if(key==='requested'&&state.answer==='Yes'&&(state.requestSent||state.requestPending)){requestSent();return}
+  if(key==='requested'&&state.answer==='Yes'){
+    if(state.requestPending){requestSent();return}
+    if(state.requestSent){page('requested');return}
+  }
   if(key==='request-error'){delete state.requestPending;save();history.replaceState(null,'','#plus-one');requestPage();notice('We couldn’t save your request. Check the names or submit your RSVP again.');return}
   if(key==='dinner'){dinner();return}
+  if(key==='dinner-saved'&&!state.dinnerPending){
+    if(state.dinnerSent){dinnerLinks();page('dinnerSaved')}else{history.replaceState(null,'','#dinner');dinner()}
+    return;
+  }
   if(key.startsWith('dinner-')){dinnerResult(key);return}
   if(key==='entries'){book();$('entries').focus();return}
   if(key==='guestbook'){book();return}
   if(key==='note'){compose();return}
   if(key)history.replaceState(null,'',location.pathname+location.search);
-  if(key==='yes'||key==='no'){answered(key==='yes'?'Yes':'No',receipt);return}
-  if(['posted','removed','expired','hidden','invalid-note','invalid-email'].includes(key)){result(key);return}
+  if((key==='yes'||key==='no')&&/^[a-f0-9-]{72}$/.test(receipt||'')){answered(key==='yes'?'Yes':'No',receipt);return}
+  if(['posted','removed','expired','hidden','invalid-note','invalid-email'].includes(key)&&state.notePending){
+    delete state.notePending;save();result(key);return;
+  }
+  if(state.answer&&['invalid-name','invalid','error'].includes(key))history.replaceState(null,'','#change');
   if(key==='invalid-name'){page('invite');notice('Enter your name and try again.');return}
   if(key==='invalid'||key==='error'){page('invite');notice(key==='invalid'?'Enter a valid email and choose Yes or No.':'Couldn’t save your RSVP. Please try again.');return}
   home();
 }
-$('change').onclick=()=>{delete state.answer;save();home();$('rsvpName').value=state.rsvpName||'';$('rsvpName').focus()};
 $('rsvpName').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();if($('rsvpName').reportValidity())rsvp.elements.email.focus()}};
 rsvp.elements.email.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();if(rsvp.reportValidity())rsvp.querySelector('button').focus()}};
 async function send(form,data){
@@ -469,7 +564,7 @@ rsvp.onsubmit=e=>{
   if(!e.submitter||busy){e.preventDefault();return}
   const name=$('rsvpName').value.trim();
   if(!name){e.preventDefault();notice('Enter your name.');$('rsvpName').focus();return}
-  state.pendingName=name;save();
+  state.pendingName=name;state.pendingEmail=rsvp.elements.email.value.trim().toLowerCase();save();
   if(!canFetch)return;
   e.preventDefault();const data=new URLSearchParams(new FormData(rsvp));data.set('answer',e.submitter.value);send(rsvp,data);
 };
@@ -489,16 +584,16 @@ dinnerForm.onsubmit=e=>{
     e.preventDefault();notice('Add a dietary restriction or another detail before sending.');
     $('dietary').focus();return;
   }
-  if(!canFetch)return;
+  if(!canFetch){state.dinnerPending=true;save();return}
   e.preventDefault();send(dinnerForm,new URLSearchParams(new FormData(dinnerForm)));
 };
 function draft(){state.name=$('signature').value;state.message=$('message').value;state.email=$('privateEmail').value;save()}
 write.oninput=draft;
-write.onsubmit=e=>{draft();if(!canFetch)return;e.preventDefault();send(write,new URLSearchParams(new FormData(write)))};
+write.onsubmit=e=>{draft();if(!canFetch){state.notePending=true;save();return}e.preventDefault();send(write,new URLSearchParams(new FormData(write)))};
 $('remove').onclick=()=>{
   if(!confirm('Remove your note from the guestbook?'))return;
   if(canFetch)send(write,new URLSearchParams({receipt:state.noteKey,action:'remove'}));
-  else{const f=document.createElement('form');f.method='post';f.action=write.action;for(const [name,value] of Object.entries({receipt:state.noteKey,action:'remove'})){const i=document.createElement('input');i.type='hidden';i.name=name;i.value=value;f.append(i)}document.body.append(f);f.submit()}
+  else{state.notePending=true;save();const f=document.createElement('form');f.method='post';f.action=write.action;for(const [name,value] of Object.entries({receipt:state.noteKey,action:'remove'})){const i=document.createElement('input');i.type='hidden';i.name=name;i.value=value;f.append(i)}document.body.append(f);f.submit()}
 };
 addEventListener('hashchange',route);
 addEventListener('pageshow',e=>{if(e.persisted)route()});
@@ -602,6 +697,9 @@ function draw(){
 }
 function placeStars(){
   if(!geometry||!feed||$('landscape').hidden)return;
+  const matches=lightNewStar?feed.filter(row=>row.name===state.name?.trim()&&row.message===state.message?.trim()):[];
+  const lit=matches.length===1?matches[0]:null;
+  if(lit)lightNewStar=false;
   const {w,h,u,base,hor}=geometry,placed=[],sky=$('stars');sky.replaceChildren();
   for(let i=feed.length-1;i>=0;i--){
     const row=feed[i],rand=randomStream(hash(row.name+'\n'+row.message));
@@ -620,9 +718,67 @@ function placeStars(){
     b.style.left=best.x+'px';b.style.top=best.y+'px';b.title='Read the note from '+row.name;
     b.setAttribute('aria-label',b.title);b.tabIndex=0;
     const dot=document.createElement('span');dot.style.animationDelay=(-rand()*4)+'s';b.append(dot);
+    if(row===lit){b.classList.add('new-star');dot.style.animationDelay='0s'}
     b.onclick=()=>{selected=i;if(!$('book').hidden)focusNote();else location.hash='guestbook'};sky.append(b);
   }
 }
+// A small night print for guests who will be there from afar.
+function drawNight(){
+  const c=$('night').getContext('2d'),rand=randomStream(20271002);
+  c.setTransform(3,0,0,3,0,0);c.clearRect(0,0,320,140);
+  const sky=c.createRadialGradient(160,88,4,160,88,134);
+  sky.addColorStop(0,'#ff9990');sky.addColorStop(.27,'#c06aa6');
+  sky.addColorStop(.62,'#6140df');sky.addColorStop(1,'#3D1FFF');
+  c.fillStyle=sky;c.fillRect(0,0,320,140);
+  c.save();c.beginPath();c.arc(160,52,18,0,Math.PI*2);
+  c.moveTo(185,45);c.arc(167,45,18,0,Math.PI*2);
+  c.clip('evenodd');c.beginPath();c.arc(160,52,18,0,Math.PI*2);
+  c.fillStyle='#fff4c7';c.fill();c.restore();
+  for(let x=0;x<320;x++){
+    const ridge=91+5*Math.sin(x*.057)+3*Math.sin(x*.13)+rand()*1.4;
+    const near=100+6*Math.cos(x*.045)+2*Math.sin(x*.16)+rand();
+    c.fillStyle='#7d50bb';c.fillRect(x,ridge,1,140-ridge);
+    c.fillStyle='#3D1FFF';c.fillRect(x,near,1,140-near);
+    c.fillStyle='#3513d1';c.globalAlpha=.25;c.fillRect(x,0,.38,near);c.globalAlpha=1;
+  }
+  for(const side of [-1,1]){
+    c.save();c.translate(160,0);c.scale(side,1);
+    c.strokeStyle='#ffd4ab';c.lineWidth=1.6;c.strokeRect(38,68,62,42);
+    c.strokeStyle='#b59aff';c.lineWidth=.8;c.strokeRect(30,74,48,30);
+    for(const [x,y,X,Y] of [[38,68,30,74],[100,68,78,74],[100,110,78,104],[38,110,30,104]]){
+      c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.stroke();
+    }
+    c.restore();
+  }
+  for(let i=0;i<5200;i++){
+    c.fillStyle=rand()>.5?'#ffdeb722':'#14048028';c.fillRect(rand()*320,rand()*129,.75,.75);
+  }
+  c.globalCompositeOperation='destination-in';
+  const fade=c.createLinearGradient(0,0,0,140);
+  for(const [t,col] of [[0,'transparent'],[.19,'black'],[.79,'black'],[1,'transparent']])fade.addColorStop(t,col);
+  c.fillStyle=fade;c.fillRect(0,0,320,140);
+  const edges=c.createLinearGradient(0,0,320,0);
+  for(const [t,col] of [[0,'transparent'],[.19,'black'],[.81,'black'],[1,'transparent']])edges.addColorStop(t,col);
+  c.fillStyle=edges;c.fillRect(0,0,320,140);c.globalCompositeOperation='source-over';
+  for(const [x,y,r] of [[90,38,4],[119,19,2],[205,30,5],[230,48,2],[191,60,2]]){
+    c.save();c.translate(x,y);c.scale(r,r);c.fillStyle='#fff6cf';
+    c.beginPath();c.moveTo(0,-1);for(let j=0;j<4;j++){c.quadraticCurveTo(.1,-.1,1,0);c.rotate(Math.PI/2)}c.fill();c.restore();
+  }
+}
+// The small constellation is local to this form. Each additional line adds a light.
+function drawGuests(){
+  const n=Math.min(10,$('guests').value.split(/\r?\n/).filter(v=>v.trim()).length);
+  const points=[[101,43],[154,25],[177,53],[72,25],[49,54],[211,35],[137,65],[17,32],[237,58],[89,66],[192,11]];
+  const svg=$('guestLights');svg.replaceChildren();
+  for(let i=0;i<=Math.max(1,n);i++){
+    const [x,y]=points[i],r=i===0?28:i===1?15:8;
+    const star=document.createElementNS(svg.namespaceURI,'path');
+    star.setAttribute('d','M0 -1 Q.08 -.08 1 0 Q.08 .08 0 1 Q-.08 .08 -1 0 Q-.08 -.08 0 -1');
+    star.setAttribute('transform','translate('+x+' '+y+') scale('+r+')');
+    star.setAttribute('fill',i%2?'#ffdbb1':'#fff9de');svg.append(star);
+  }
+}
+$('guests').addEventListener('input',drawGuests);
 addEventListener('resize',draw);
 
 route();refresh();
