@@ -70,8 +70,16 @@ h2[tabindex="-1"]:focus{outline:none}
 :is(#write,#dinnerForm,#requestForm) :is(input,textarea):focus-visible{outline:none;border-color:#fff9de;box-shadow:0 1px 0 #fff9de}
 :is(#write,#dinnerForm,#requestForm) textarea{resize:none;overflow:hidden}
 :is(#write,#dinnerForm,#requestForm) textarea::placeholder{font-size:1rem;opacity:.75}
-#write #message{min-height:4.4rem}
-#write small{display:block;text-align:center;line-height:1.5;font-size:.95rem;margin:1.35rem 0}
+#compose h2{font-size:clamp(2.8rem,10vw,4.25rem);letter-spacing:-.055em}
+#compose .sub{font-size:clamp(.96rem,2vw,1.08rem);margin:.65rem auto clamp(1.8rem,5svh,3rem)}
+#write label:not(.trap){font-size:.88rem;margin-top:1.25rem}
+#write #message{min-height:5.7rem;font-size:clamp(1.32rem,4.9vw,1.55rem);line-height:1.36;letter-spacing:-.018em;padding:.25rem 0 1rem}
+#write #message::placeholder{font:inherit;letter-spacing:inherit;color:#c7c2e3;opacity:1}
+#write #signature,#write #privateEmail{font-size:1.06rem;padding:.35rem 0}
+#write small{display:block;text-align:center;line-height:1.45;font-size:.86rem;margin:1.55rem 0 0}
+#write #publish{margin-top:.85rem;font-size:1.12rem;min-height:3rem;padding-inline:1.85rem}
+#compose .secondary{margin:.65rem auto 0;font-size:.875rem}
+#compose .secondary a{display:inline-block;padding:.8rem .45rem}
 :is(#write,#dinnerForm,#requestForm) .primary{display:block;width:auto;min-height:2.85rem;margin:1.8rem auto 0;padding:.7rem 1.6rem;background:#fff9de;color:var(--blue);border:0;border-radius:2rem;font-weight:400;font-size:1.04rem}
 :is(#write,#dinnerForm,#requestForm) .primary:hover{background:white}
 #requestLink{display:inline-block;padding:.85rem .6rem;font-size:.94rem}
@@ -83,7 +91,7 @@ h2[tabindex="-1"]:focus{outline:none}
 #request .back,#requested .back{font-size:.9rem;margin-top:.6rem;text-decoration:none}
 #request .back:hover,#requested .back:hover{text-decoration:underline}
 #dinner .back{margin-top:.45rem}
-#compose nav{margin-top:.6rem}
+#compose nav{margin-top:0;font-size:.875rem}
 body.reading #landscape{height:clamp(185px,27svh,310px)}
 #book h2{font-size:clamp(2.5rem,8vw,3.9rem)}
 .book-links{flex-direction:column;gap:.2rem;margin-top:1.4rem}
@@ -200,13 +208,14 @@ nav{flex-wrap:wrap;align-items:center}
 <form id="write" action="https://purple-rsvp-yes-no.markmurdock11.chatgpt.site/api/notes" method="post">
 <input type="hidden" name="receipt"><input type="hidden" name="publish" value="yes"><input type="hidden" name="standalone" value="yes">
 <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-<label for="message">Your note</label><textarea id="message" name="message" rows="2" maxlength="500" required></textarea>
+<textarea id="message" name="message" aria-label="Your note" aria-describedby="publicNotice" placeholder="Write a note for Mark and Emma. It will be public on this site." rows="2" maxlength="500" required></textarea>
 <label for="signature">Signed by</label><input id="signature" name="name" autocomplete="name" maxlength="70" required>
 <div id="contact"><label for="privateEmail">Email address (private)</label><input id="privateEmail" type="email" name="email" autocomplete="email" maxlength="254"></div>
-<small>Your signature and note will be public.<br><a href="#dinner">Send dietary details privately</a>.</small>
+<small id="publicNotice">Everyone can see your note and signature.</small>
 <button id="publish" class="primary" type="submit">Post note</button>
 </form>
 <button class="link" id="remove" hidden>Remove my note</button>
+<p class="secondary"><a href="#dinner">Send dietary details privately</a></p>
 <nav><a href="#guestbook">Guestbook</a><a href="#">Back to RSVP</a></nav>
 </section>
 <section id="dinner" hidden>
