@@ -36,7 +36,8 @@ form,.narrow{width:min(100%,23rem);margin-inline:auto}
 input,textarea,button,.primary{font:inherit;color:inherit;background:transparent;border:1.5px solid white;border-radius:3px;padding:.95rem;min-width:0}
 input,textarea{display:block;width:100%;font-size:1.125rem;line-height:1.35}
 input::placeholder,textarea::placeholder{color:white;opacity:.88}
-#rsvp input[type=email]{border:0;border-bottom:1px solid white;border-radius:0;padding:.85rem .05rem;margin:.6rem 0 clamp(2.1rem,4.7svh,3rem)}
+#rsvp :is(input[type=text],input[type=email]){border:0;border-bottom:1px solid white;border-radius:0;padding:.8rem .05rem;margin:.6rem 0 0}
+#rsvp input[type=email]{margin-bottom:clamp(2.1rem,4.7svh,3rem)}
 textarea{resize:vertical;min-height:8rem}
 button,.primary{cursor:pointer;font-weight:bold;touch-action:manipulation;min-height:3.25rem}
 button:disabled{opacity:.65;cursor:wait}
@@ -48,34 +49,47 @@ nav{margin-top:1.5rem;display:flex;justify-content:center;gap:.65rem}
 nav a,.back{display:inline-block;padding:.85rem .45rem}
 .primary{display:inline-block;color:var(--blue);background:white;text-decoration:none;text-align:center;width:100%}
 @media(hover:hover){.pair button:hover{background:white;color:var(--blue)}a:hover,.link:hover{text-decoration-thickness:2px}.primary:hover{background:#fff4d0}}
-#thanks,#compose,#dinner,#dinnerSaved{padding-top:clamp(2.8rem,10svh,7rem)}
+#thanks{padding-top:clamp(2.8rem,10svh,7rem)}
 .stamp{display:block;width:8rem;margin:0 auto 1.8rem;animation:land .42s ease-out}
 .stamp svg{width:100%;height:auto;display:block}
 @keyframes land{from{opacity:0;transform:rotate(9deg) scale(1.2)}}
 .sub{margin:.9rem auto 1.8rem;max-width:26rem}
-#write,#dinnerForm{text-align:left}
-#write label,#dinnerForm label{display:block;margin:1rem 0 .45rem}
-#write small{display:block;margin:.75rem 0 1.25rem;line-height:1.45;font-size:.96rem}
 #notice{margin:1rem auto;max-width:25rem}
-#dinnerForm textarea{min-height:5.7rem;display:block;line-height:1.4}
-#dinnerForm button{margin-top:1.4rem}
-#dinnerForm textarea::placeholder{font-size:1rem}
-#dinner .back{margin-top:.5rem}
+h2[tabindex="-1"]:focus{outline:none}
+#compose,#dinner,#dinnerSaved{padding-top:clamp(1.4rem,5svh,3.8rem)}
+.supper{display:block;width:clamp(10rem,22vw,14rem);height:auto;margin:0 auto 1.15rem}
+#compose .north{display:block;color:#fff2b1;font-size:2rem;margin:1rem auto 1.4rem}
+:is(#book,#compose,#dinner,#dinnerSaved) h2{font-weight:400;letter-spacing:-.045em;line-height:1.08;font-size:clamp(2.35rem,8vw,3.5rem)}
+:is(#compose,#dinner,#dinnerSaved) .sub{margin:.65rem auto 1.8rem;font-size:1.04rem}
+#write,#dinnerForm{text-align:left;width:min(100%,24rem)}
+:is(#write,#dinnerForm) label:not(.trap){display:block;margin:1.35rem 0 0;line-height:1.4}
+:is(#write,#dinnerForm) :is(input:not([type=hidden]),textarea){
+  border:0;border-bottom:1px solid #ffffff85;border-radius:0;
+  padding:.48rem 0;min-height:2.65rem;font-size:1.12rem;line-height:1.45;caret-color:#fff3b0
+}
+:is(#write,#dinnerForm) :is(input,textarea):focus-visible{outline:none;border-color:#fff9de;box-shadow:0 1px 0 #fff9de}
+:is(#write,#dinnerForm) textarea{resize:none;overflow:hidden}
+:is(#write,#dinnerForm) textarea::placeholder{font-size:1rem;opacity:.75}
+#write #message{min-height:4.4rem}
+#write small{display:block;text-align:center;line-height:1.5;font-size:.95rem;margin:1.35rem 0}
+:is(#write,#dinnerForm) .primary{display:block;width:auto;min-height:2.85rem;margin:1.8rem auto 0;padding:.7rem 1.6rem;background:#fff9de;color:var(--blue);border:0;border-radius:2rem;font-weight:400;font-size:1.04rem}
+:is(#write,#dinnerForm) .primary:hover{background:white}
+#dinner .back{margin-top:.45rem}
+#compose nav{margin-top:.6rem}
 body.reading #landscape{height:clamp(185px,27svh,310px)}
-#book h2{font-size:clamp(2.6rem,9.45vw,4.5rem);letter-spacing:-.065em}
-.dedication{margin:.65rem auto 0;font-size:1.15rem}
-.book-links{align-items:center;margin:1.4rem auto 0;gap:1rem}
-.book-links .leave{padding:.75rem 1.25rem;border:1px solid white;border-radius:3px;text-decoration:none;font-weight:bold}
-.book-links .leave:hover{color:var(--blue);background:white}
-#entries{margin:1.6rem auto 0;max-width:30rem}
-#entries>p{margin-top:2.7rem}
-figure{padding:1.45rem .25rem 2rem;overflow-wrap:anywhere;scroll-margin-top:2rem}
+#book h2{font-size:clamp(2.5rem,8vw,3.9rem)}
+.dedication{margin:.6rem auto 0;font-size:1.05rem}
+.book-links{margin-top:1rem;gap:1rem}
+.book-links .leave::before{content:"✦";color:#fff2aa;display:inline-block;margin-right:.55rem}
+#entries{margin:.85rem auto 0;max-width:28rem}
+#entries>p{margin-top:2rem}
+figure{padding:1.5rem .4rem 1.7rem;overflow-wrap:anywhere;scroll-margin-top:2rem}
 figure:focus{outline:none}figure:focus .mark{transform:scale(1.55)}
-.mark{display:block;color:#fff2aa;font-size:1.35rem;margin-bottom:1.2rem}
-figcaption{margin-top:1.05rem;font-size:1rem}
-blockquote{font-size:clamp(1.35rem,3vw,1.9rem);line-height:1.32;letter-spacing:-.03em;text-wrap:pretty;white-space:pre-wrap}
-#dinner h2{font-size:clamp(1.9rem,8vw,3rem)}
+.mark{display:block;color:#fff2aa;font-size:1.05rem;margin-bottom:.9rem}
+figcaption{margin-top:.9rem;font-size:1rem;color:#fff8ec}
+blockquote{font-size:clamp(1.2rem,2.3vw,1.55rem);line-height:1.48;letter-spacing:-.015em;text-wrap:pretty;white-space:pre-wrap}
 nav{flex-wrap:wrap;align-items:center}
+@media(forced-colors:active){:is(#write,#dinnerForm) :is(input,textarea):focus-visible{outline:2px solid Highlight}}
 .trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 @media(max-width:560px){#landscape{height:clamp(205px,32svh,300px);margin-bottom:1.2rem}.details{gap:.55rem}#rsvp{margin-top:2.4rem}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
@@ -95,6 +109,7 @@ nav{flex-wrap:wrap;align-items:center}
 </svg> <time datetime="2027-10-02">October 2, 2027</time></p>
 <form id="rsvp" aria-label="RSVP" action="https://purple-rsvp-yes-no.markmurdock11.chatgpt.site/api/rsvp" method="post">
 <h2 class="kicker">RSVP</h2>
+<input id="rsvpName" name="name" type="text" autocomplete="name" enterkeyhint="next" placeholder="Your name" aria-label="Your name" maxlength="100" required>
 <input name="email" type="email" autocomplete="email" autocapitalize="none" placeholder="Email address" aria-label="Email address" maxlength="254" required>
 <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
 <div class="pair" role="group" aria-label="Will you attend?"><button name="answer" value="Yes">Yes</button><button name="answer" value="No">No</button></div>
@@ -146,23 +161,38 @@ nav{flex-wrap:wrap;align-items:center}
 <div id="entries" tabindex="-1" aria-live="polite"></div>
 </section>
 <section id="compose" hidden>
+<span class="north" aria-hidden="true">✦</span>
 <h2 tabindex="-1" id="noteTitle">Leave a note</h2>
 <p class="sub">Your note adds a star to the sky over Marfa.</p>
 <form id="write" action="https://purple-rsvp-yes-no.markmurdock11.chatgpt.site/api/notes" method="post">
 <input type="hidden" name="receipt"><input type="hidden" name="publish" value="yes"><input type="hidden" name="standalone" value="yes">
 <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-<label for="signature">Your name</label><input id="signature" name="name" autocomplete="name" maxlength="70" required>
+<label for="message">Your note</label><textarea id="message" name="message" rows="2" maxlength="500" required></textarea>
+<label for="signature">Signed by</label><input id="signature" name="name" autocomplete="name" maxlength="70" required>
 <div id="contact"><label for="privateEmail">Email address (private)</label><input id="privateEmail" type="email" name="email" autocomplete="email" maxlength="254"></div>
-<label for="message">Your note</label><textarea id="message" name="message" maxlength="500" required></textarea>
-<small>Your name and note will be public. For food or other private details, use <a href="#dinner">Dietary restrictions</a>.</small>
-<button id="publish" class="primary" type="submit">Post to the guestbook</button>
+<small>Your signature and note will be public.<br><a href="#dinner">Send dietary details privately</a>.</small>
+<button id="publish" class="primary" type="submit">Post note</button>
 </form>
 <button class="link" id="remove" hidden>Remove my note</button>
 <nav><a href="#guestbook">Guestbook</a><a href="#">Back to RSVP</a></nav>
 </section>
 <section id="dinner" hidden>
-<h2 tabindex="-1">Dietary restrictions</h2>
-<p class="sub">Private to Mark and Emma</p>
+<svg class="supper" viewBox="0 0 240 94" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="supperSun" x2="0" y2="1">
+      <stop stop-color="#fff9de"/><stop offset="1" stop-color="#ffad91"/>
+    </linearGradient>
+    <linearGradient id="supperLine"><stop stop-color="white" stop-opacity="0"/><stop offset=".22" stop-color="white"/><stop offset=".78" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+  </defs>
+  <path d="M89 49a31 31 0 0 1 62 0Z" fill="url(#supperSun)"/>
+  <path d="M4 49h232" stroke="url(#supperLine)" stroke-width="1.15"/>
+  <g stroke="#fff4df" stroke-width="1.2">
+    <path d="M51 55C2 63 42 80 120 80s118-17 69-25"/>
+    <path d="M78 55C45 60 65 68 120 68s75-8 42-13" opacity=".7"/>
+  </g>
+</svg>
+<h2 tabindex="-1">Dinner</h2>
+<p class="sub">Just for Mark and Emma</p>
 <form id="dinnerForm" action="https://purple-rsvp-yes-no.markmurdock11.chatgpt.site/api/dinner" method="post">
 <input type="hidden" name="receipt"><input type="hidden" name="submission">
 <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
@@ -170,15 +200,29 @@ nav{flex-wrap:wrap;align-items:center}
 <input id="dinnerName" name="name" autocomplete="name" maxlength="100" required>
 <div id="dinnerContact"><label for="dinnerEmail">RSVP email</label>
 <input id="dinnerEmail" type="email" name="email" autocomplete="email" maxlength="254"></div>
-<label for="dietary">Food allergies or dietary restrictions</label>
-<textarea id="dietary" name="dietary" maxlength="800" placeholder="Include your plus-one and tell us who needs what."></textarea>
-<label for="other">Anything else we should know?</label>
-<textarea id="other" name="other" maxlength="800" placeholder="Optional"></textarea>
+<label for="dietary">Allergies or dietary restrictions</label>
+<textarea id="dietary" name="dietary" rows="1" maxlength="800" placeholder="Include your plus-one’s needs, too."></textarea>
+<label for="other">Anything else?</label>
+<textarea id="other" name="other" rows="1" maxlength="800" placeholder="Optional"></textarea>
 <button class="primary" type="submit">Send privately</button>
 </form>
 <a href="#" class="back">Back to RSVP</a>
 </section>
 <section id="dinnerSaved" hidden>
+<svg class="supper" viewBox="0 0 240 94" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="savedSun" x2="0" y2="1">
+      <stop stop-color="#fff9de"/><stop offset="1" stop-color="#ffad91"/>
+    </linearGradient>
+    <linearGradient id="savedLine"><stop stop-color="white" stop-opacity="0"/><stop offset=".22" stop-color="white"/><stop offset=".78" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+  </defs>
+  <path d="M89 49a31 31 0 0 1 62 0Z" fill="url(#savedSun)"/>
+  <path d="M4 49h232" stroke="url(#savedLine)" stroke-width="1.15"/>
+  <g stroke="#fff4df" stroke-width="1.2">
+    <path d="M51 55C2 63 42 80 120 80s118-17 69-25"/>
+    <path d="M78 55C45 60 65 68 120 68s75-8 42-13" opacity=".7"/>
+  </g>
+</svg>
 <h2 tabindex="-1">Thank you!</h2>
 <p class="sub">We saved your details privately. Your RSVP is unchanged.</p>
 <nav><a href="#dinner">Send an update</a><a href="#">Back to RSVP</a></nav>
@@ -220,17 +264,25 @@ function home(){
   $('ack').textContent=yes?'October 2, 2027. We can’t wait.':'Thanks for letting us know. We’ll be thinking of you.';
   page('thanks');
 }
+function fitField(field){
+  if(!field.offsetWidth)return;
+  field.style.height='auto';
+  field.style.height=(field.scrollHeight+2)+'px';
+}
+function fitFields(){document.querySelectorAll('textarea').forEach(fitField)}
+document.addEventListener('input',e=>{if(e.target.matches('textarea'))fitField(e.target)});
+addEventListener('resize',fitFields);
 function compose(){
   if(!state.noteKey)state.noteKey=state.receipt||crypto.randomUUID()+crypto.randomUUID();
   save();
   const needEmail=!!(!state.posted&&(!state.receipt||state.receipt!==state.noteKey||state.needEmail));
   $('contact').hidden=!needEmail;$('privateEmail').required=needEmail;$('privateEmail').disabled=!needEmail;
   $('privateEmail').value=state.email||'';
-  $('signature').value=state.name||'';$('message').value=state.message||'';
+  $('signature').value=state.name??(state.rsvpName?.length<=70?state.rsvpName:'');$('message').value=state.message||'';
   write.elements.receipt.value=state.noteKey;
   $('remove').hidden=!state.posted;$('noteTitle').textContent=state.posted?'Edit your note':'Leave a note';
-  $('publish').textContent=state.posted?'Update my note':'Post to the guestbook';
-  page('compose');
+  $('publish').textContent=state.posted?'Save changes':'Post note';
+  page('compose');fitFields();
 }
 function renderNotes(rows){
   const entries=$('entries');entries.replaceChildren();
@@ -281,6 +333,8 @@ function result(code){
 }
 function answered(answer,receipt){
   state.answer=answer;state.receipt=receipt;
+  if(state.pendingName){state.rsvpName=state.pendingName;delete state.pendingName}
+  if(!$('dietary').value&&!$('other').value)$('dinnerName').value=state.rsvpName||'';
   if(!state.posted){state.noteKey=receipt;state.needEmail=false}
   save();history.replaceState(null,'',location.pathname);home();
 }
@@ -293,7 +347,8 @@ function dinner(forceEmail=false){
   dinnerForm.elements.receipt.value=emailNeeded?'':state.receipt;
   dinnerForm.elements.submission.value ||= crypto.randomUUID();
   if(!$('dinnerEmail').value)$('dinnerEmail').value=rsvp.elements.email.value||state.email||'';
-  if(!$('dinnerName').value)$('dinnerName').value=state.name||'';
+  if(!$('dinnerName').value)$('dinnerName').value=state.rsvpName||$('rsvpName').value.trim()||state.name||'';
+  fitFields();
 }
 function dinnerResult(code){
   if(code==='dinner-saved'){
@@ -316,10 +371,12 @@ function route(){
   if(key)history.replaceState(null,'',location.pathname+location.search);
   if(key==='yes'||key==='no'){answered(key==='yes'?'Yes':'No',receipt);return}
   if(['posted','removed','expired','hidden','invalid-note','invalid-email'].includes(key)){result(key);return}
+  if(key==='invalid-name'){page('invite');notice('Enter your name and try again.');return}
   if(key==='invalid'||key==='error'){page('invite');notice(key==='invalid'?'Enter a valid email and choose Yes or No.':'Couldn’t save your RSVP. Please try again.');return}
   home();
 }
-$('change').onclick=()=>{delete state.answer;save();home();rsvp.elements.email.focus()};
+$('change').onclick=()=>{delete state.answer;save();home();$('rsvpName').value=state.rsvpName||'';$('rsvpName').focus()};
+$('rsvpName').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();if($('rsvpName').reportValidity())rsvp.elements.email.focus()}};
 rsvp.elements.email.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();if(rsvp.reportValidity())rsvp.querySelector('button').focus()}};
 async function send(form,data){
   if(busy)return;
@@ -331,7 +388,7 @@ async function send(form,data){
     const body=await res.json();
     if(form===dinnerForm){dinnerResult(body.state||'dinner-error');return}
     if(form===rsvp){
-      if(!res.ok||!body.receipt){notice(body.error==='invalid'?'Enter a valid email address.':'Couldn’t save your RSVP. Please try again.');return}
+      if(!res.ok||!body.receipt){notice(body.error==='invalid-name'?'Enter your name.':body.error==='invalid'?'Enter a valid email address.':'Couldn’t save your RSVP. Please try again.');return}
       answered(body.answer,body.receipt);
     }else if(body.state)result(body.state);else throw Error();
   }catch{notice('We couldn’t confirm the save. Please try again.');canFetch=false}
@@ -339,6 +396,9 @@ async function send(form,data){
 }
 rsvp.onsubmit=e=>{
   if(!e.submitter||busy){e.preventDefault();return}
+  const name=$('rsvpName').value.trim();
+  if(!name){e.preventDefault();notice('Enter your name.');$('rsvpName').focus();return}
+  state.pendingName=name;save();
   if(!canFetch)return;
   e.preventDefault();const data=new URLSearchParams(new FormData(rsvp));data.set('answer',e.submitter.value);send(rsvp,data);
 };
