@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#3D1FFF">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Marriage and Such</title>
+<style>
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  background: #3D1FFF;
+  color: white;
+  font: 1.25rem Arial, sans-serif;
+  padding: 1.5rem;
+}
+main { width: min(100%, 23rem); text-align: center }
+h1 {
+  font-size: clamp(3.6rem, 20vw, 6.25rem);
+  letter-spacing: -.065em;
+  padding-right: .065em;
+  line-height: 1;
+  margin: 0 0 2.25rem;
+}
+input, button {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 2px solid white;
+  border-radius: .35rem;
+  min-width: 0;
+  padding: .95rem;
+}
+input { width: 100%; border-width: 0 0 2px; border-radius: 0; padding-inline: .1rem }
+input::placeholder { color: white; opacity: 1 }
+div { display: flex; gap: .9rem; margin-top: 1.5rem }
+button { flex: 1; cursor: pointer; font-weight: bold; touch-action: manipulation }
+button:disabled { cursor: wait }
+@media (hover: hover) {
+  button:not(:disabled,.change):hover { background: white; color: #3D1FFF }
+}
+button:active { background: #ffffff26 }
+:focus-visible { outline: 3px solid white; outline-offset: 5px }
+.change { border: 0; text-decoration: underline; font-size: 1rem; font-weight: normal }
+p[role=alert] { font-size: 1rem; line-height: 1.4 }
+main { width: min(100%, 38rem) }
+h1 { font-size: clamp(2rem, 8.8vw, 4rem); margin-bottom: 1.25rem; letter-spacing: -.055em }
+.details { line-height: 1.45; margin: 0 0 2.4rem }
+form { max-width: 23rem; margin: auto }
+a { color: inherit; font-size: 1rem }
+</style>
+</head>
+<body>
+<main>
+<h1>Marriage and Such</h1>
+<p class="details">The Mark and Emma event.<br>October 2, 2027</p>
+<form aria-label="RSVP" action="https://purple-rsvp-yes-no.markmurdock11.chatgpt.site/api/rsvp" method="post">
+<input type="email" name="email" required maxlength="254" autocomplete="email" autocapitalize="none" placeholder="Email address" aria-label="Email address" pattern="[^@\s]+@[^@\s]+\.[^@\s]+">
+<div role="group" aria-label="Will you attend?">
+<button name="answer" value="Yes">Yes</button>
+<button name="answer" value="No">No</button>
+</div>
+<p role="alert" hidden></p>
+</form>
+<section hidden><p role="status"></p><a href="./">Change answer</a></section>
+</main>
+<script>
+const form=document.querySelector('form'), confirmation=document.querySelector('section');
+const alertText=form.querySelector('[role=alert]');
+function render(){
+  const result=location.hash.slice(1);
+  const saved=result==='yes'||result==='no';
+  form.hidden=saved;
+  confirmation.hidden=!saved;
+  confirmation.querySelector('p').textContent=saved?'Thanks! You said '+result+'.':'';
+  alertText.hidden=result!=='invalid'&&result!=='error';
+  alertText.textContent=result==='invalid'?'Enter a valid email and choose Yes or No.':'Couldn’t save your RSVP. Please try again.';
+}
+form.elements.email.addEventListener('keydown',e=>{
+  if(e.key==='Enter'){e.preventDefault();if(form.reportValidity())form.querySelector('button').focus()}
+});
+form.addEventListener('submit',e=>{if(!e.submitter)e.preventDefault()});
+addEventListener('pageshow',render);
+addEventListener('hashchange',render);
+render();
+</script>
+</body>
+</html>
