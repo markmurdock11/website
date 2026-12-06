@@ -70,9 +70,14 @@ form .primary{width:100%;margin-top:1.4rem}
 .kicker{text-align:center;font-size:.96rem;letter-spacing:.18em;padding-left:.18em;margin-bottom:1.15rem}
 #editInfo,#beforeReply,#bookHint,#notice,#requestStatus{margin:1rem auto;max-width:23rem;text-align:center;font-size:var(--small);line-height:1.45;text-wrap:pretty;overflow-wrap:anywhere}
 #book #notice,#requestStatus,#extraError{color:var(--cream)}
-#cancelEdit{display:flex;width:fit-content;margin-inline:auto}
-.pair{display:flex;gap:.75rem;margin-top:.9rem}
-.pair button{flex:1;color:white;border-color:white;background:transparent}
+#cancelEdit{display:flex;align-items:center;width:fit-content;min-height:44px;margin:.75rem auto 0;font-size:var(--small)}
+.pair{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.15rem}
+.pair button{flex:1 1 9rem;color:white;border-color:white;background:transparent;padding-inline:.3rem}
+#manageDinner:not(:empty){display:flex;justify-content:center}
+#withdraw{padding-left:0}
+#withdrawCheck{margin:.7rem 0 1.15rem;font-size:var(--small)}
+#withdrawCheck .primary{width:auto;min-height:44px;margin:.5rem .6rem 0 0;font-size:var(--small)}
+#extraHint{margin-bottom:.45rem}
 @media(hover:hover){.pair button:hover{background:var(--cream);color:var(--blue)}}
 details{margin:.25rem 0 0}
 summary{width:fit-content;list-style:none}
@@ -156,16 +161,22 @@ blockquote{font-size:clamp(1.2rem,2.3vw,1.55rem);line-height:1.48;letter-spacing
 <label class="field"><input name="email" type="email" autocomplete="email" autocapitalize="none" placeholder=" " maxlength="254" required><span>Email address</span></label>
 <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
 <details id="extra" hidden>
-<summary>Request a plus one</summary>
+<summary>Request extra guests</summary>
 <div id="guestRows"></div>
 <input type="hidden" id="inlineGuests" name="guests" disabled>
 <div class="guestTools"><button type="button" class="add" id="addGuest">Add another</button>
 <svg id="inlineLights" viewBox="0 0 256 80" aria-hidden="true"></svg></div>
 <p id="extraHint">We’ll confirm extra guests separately.</p>
+<button id="withdraw" type="button" class="link" hidden>Withdraw guest request</button>
+<div id="withdrawCheck" hidden>
+<p>Withdraw all extra guests? Your RSVP stays the same.</p>
+<button type="button" class="primary" id="confirmWithdraw">Withdraw request</button><button type="button" class="link" id="keepRequest">Cancel</button>
+</div>
 <p id="extraError" role="alert" hidden></p>
 </details>
-<div class="pair" role="group" aria-label="Will you attend?"><button name="answer" value="Yes">Yes</button><button name="answer" value="No">No</button></div>
+<div class="pair" role="group" aria-label="Will you attend?"><button name="answer" value="Yes">Yes, I’ll be there</button><button name="answer" value="No">No, I can’t attend</button></div>
 <a href="#" id="cancelEdit" hidden>← Keep my RSVP</a>
+<div id="manageDinner"></div>
 </form>
 <p id="savedLink" style="margin-top:2rem" hidden><a href="#">View your RSVP</a></p>
 
@@ -326,6 +337,8 @@ function requireReply(destination,expired=false){
   return false;
 }
 let active='invite',lightNewStar=false;
+// Keep names in this page only. Never retrieve a private list by email.
+let lastGuests=[],sendingGuests=[];
 function notice(msg=''){
   const el=$('notice');
   el.textContent=msg;el.hidden=!msg;
@@ -357,10 +370,13 @@ function page(id){
   const heading=$(id).querySelector('h2[tabindex]');if(heading&&id!=='invite')heading.focus({preventScroll:true});
   if(id==='invite'){
     const editing=replied&&location.hash==='#change';
-    extra.querySelector('summary').textContent=state.requestSent?'Update plus-one request':'Request a plus one';
+    extra.querySelector('summary').textContent=state.requestSent?'Manage extra guests':'Request extra guests';
+    $('withdraw').hidden=!state.requestSent;
+    $('withdrawCheck').hidden=true;
+    if(editing&&state.answer==='No')$('manageDinner').append($('dinnerLink'));
     $('extraHint').textContent=state.requestSent?
-      'List all guests for your updated request.':
-      'We’ll confirm extra guests separately.';
+      'Choose Yes to send the full updated list.':
+      'Choose Yes to request. We’ll confirm separately.';
     rsvp.hidden=replied&&!editing;$('savedLink').hidden=!rsvp.hidden;
     $('editInfo').hidden=$('cancelEdit').hidden=!editing;
     $('replyHeading').textContent=editing?'Change RSVP':'RSVP';
@@ -382,10 +398,16 @@ function home(){
   if(!yes)drawNight();
   $('answer').textContent=yes?'See you in Marfa!':'We’ll miss you.';
   $('ack').textContent=yes?'October 2, 2027':'Thanks for letting us know.';
-  $('requestStatus').hidden=!yes||!state.requestSent;
+  $('requestStatus').hidden=!state.requestSent;
+  const count=state.guestCount;
+  $('requestStatus').textContent=yes?
+    (count?count+' extra guest'+(count===1?'':'s'):'Extra guests')+' requested. We’ll confirm separately.':
+    'Your guest request is still on file. You can withdraw it under Manage RSVP.';
+  $('change').textContent=yes?'← Edit RSVP or guests':'← Manage RSVP';
   const first=yes?$('dinnerLink'):$('bookLink'),second=yes?$('bookLink'):$('dinnerLink');
   first.className='primary';second.className='quiet';
-  $('nextSteps').prepend(first,second);
+  $('nextSteps').prepend(first);
+  if(yes)first.after(second);else $('manageDinner').append(second);
   $('dinnerLink').textContent=state.dinnerSent?'Update dinner details':'Dietary restrictions';
   page('thanks');
 }
@@ -473,20 +495,24 @@ function result(code){
 function answered(answer,receipt,requested=false){
   const email=state.pendingEmail||'';
   const priorEmail=state.rsvpEmail||state.email?.trim().toLowerCase();
-  const resume=state.resume;
+  const resume=state.resume,requestedCount=state.pendingCount;
   delete state.resume;
   if(priorEmail&&email&&priorEmail!==email){
-    state={pendingName:state.pendingName};
+    state={pendingName:state.pendingName};lastGuests=[];
     dinnerForm.reset();dinnerForm.elements.submission.value='';write.reset();$('otherDetails').open=false;
   }
-  if(answer==='No')delete state.requestSent;
+  delete state.pendingCount;
   delete state.requestPending;
   state.answer=answer;state.receipt=receipt;state.rsvpEmail=email;
   delete state.pendingEmail;
   if(state.pendingName){state.rsvpName=state.pendingName;delete state.pendingName}
   if(!$('dietary').value&&!$('other').value)$('dinnerName').value=state.rsvpName||'';
   if(!state.posted)state.noteKey=receipt;
-  if(requested&&answer==='Yes')state.requestSent=true;
+  if(requested&&answer==='Yes'){
+    state.requestSent=true;state.guestCount=requestedCount||sendingGuests.length;
+    lastGuests=sendingGuests.slice();
+  }
+  sendingGuests=[];
   resetGuests();
   save();
   if((resume==='note'||resume==='dinner')&&!requested){
@@ -615,8 +641,34 @@ function addGuest(focus=true){
 }
 function resetGuests(){
   inlineGuests.value='';inlineGuests.disabled=true;extra.open=false;
-  $('guestRows').replaceChildren();addGuest(false);
+  $('guestRows').replaceChildren();
+  for(const name of lastGuests.length?lastGuests:['']){
+    addGuest(false);guestInputs().at(-1).value=name;
+  }
+  refreshGuests();
 }
+$('withdraw').onclick=()=>{
+  $('withdraw').hidden=true;$('withdrawCheck').hidden=false;$('keepRequest').focus();
+};
+$('keepRequest').onclick=()=>{
+  $('withdrawCheck').hidden=true;$('withdraw').hidden=false;$('withdraw').focus();
+};
+$('confirmWithdraw').onclick=async()=>{
+  if(busy||!state.requestSent)return;
+  busy=true;rsvp.inert=true;
+  try{
+    const res=await fetch(endpoint+'/api/plus-one',{method:'POST',credentials:'omit',signal:AbortSignal.timeout(15000),
+      body:new URLSearchParams({format:'json',action:'withdraw',receipt:state.receipt})});
+    const body=await res.json();
+    if(!res.ok||!body.ok){
+      notice(body.error==='receipt'?'Please confirm your RSVP again before withdrawing.':'Couldn’t withdraw your request. Please try again.');
+      return;
+    }
+    delete state.requestSent;delete state.guestCount;lastGuests=[];resetGuests();save();
+    history.replaceState(null,'',location.pathname);home();notice('Guest request withdrawn. Your RSVP is unchanged.');
+  }catch{notice('Couldn’t confirm the withdrawal. Please try again.')}
+  finally{busy=false;rsvp.inert=false}
+};
 $('addGuest').onclick=()=>addGuest();
 $('guestRows').addEventListener('input',refreshGuests);
 $('guestRows').addEventListener('keydown',e=>{
@@ -627,7 +679,9 @@ $('guestRows').addEventListener('keydown',e=>{
 $('other').addEventListener('input',()=>{
   $('otherDetails').querySelector('summary').textContent=$('other').value.trim()?'Other details added':'Other details';
 });
-extra.addEventListener('toggle',()=>{if(!extra.open)clearGuestError()});
+extra.addEventListener('toggle',()=>{
+  if(!extra.open){clearGuestError();$('withdrawCheck').hidden=true;$('withdraw').hidden=!state.requestSent}
+});
 $('otherDetails').addEventListener('toggle',()=>fitField($('other')));
 resetGuests();
 rsvp.onsubmit=e=>{
@@ -641,6 +695,8 @@ rsvp.onsubmit=e=>{
     if(invalid||!names.length){e.preventDefault();guestError(invalid);return}
     inlineGuests.disabled=false;inlineGuests.value=names.join('\n');
   }
+  sendingGuests=inlineGuests.disabled?[]:inlineGuests.value.split('\n');
+  state.pendingCount=sendingGuests.length;
   state.pendingName=name;state.pendingEmail=rsvp.elements.email.value.trim().toLowerCase();save();
   if(!canFetch)return;
   e.preventDefault();const data=new URLSearchParams(new FormData(rsvp));data.set('answer',e.submitter.value);send(rsvp,data);
