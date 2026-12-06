@@ -78,9 +78,12 @@ h2[tabindex="-1"]:focus{outline:none}
 #compose nav{margin-top:.6rem}
 body.reading #landscape{height:clamp(185px,27svh,310px)}
 #book h2{font-size:clamp(2.5rem,8vw,3.9rem)}
-.dedication{margin:.6rem auto 0;font-size:1.05rem}
-.book-links{margin-top:1rem;gap:1rem}
-.book-links .leave::before{content:"✦";color:#fff2aa;display:inline-block;margin-right:.55rem}
+.book-links{flex-direction:column;gap:.2rem;margin-top:1.4rem}
+.book-links .leave{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:3rem;padding:.75rem 1.55rem;border-radius:2rem;background:#fff9de;color:var(--blue);font-size:1.1rem;text-decoration:none}
+.book-links .leave::before{content:"";width:.88rem;height:.88rem;background:currentColor;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.book-links .leave:hover{background:white}
+.book-links .return{display:inline-flex;align-items:center;gap:.35rem;min-height:2.75rem;padding:.5rem .8rem;font-size:.875rem;text-decoration:none}
+.book-links .return:hover{text-decoration:underline}
 #entries{margin:.85rem auto 0;max-width:28rem}
 #entries>p{margin-top:2rem}
 figure{padding:1.5rem .4rem 1.7rem;overflow-wrap:anywhere;scroll-margin-top:2rem}
@@ -156,8 +159,10 @@ nav{flex-wrap:wrap;align-items:center}
 </section>
 <section id="book" hidden>
 <h2 tabindex="-1">Guestbook</h2>
-<p class="dedication">For Mark and Emma</p>
-<nav class="book-links"><a href="#note" class="leave">Leave a note</a><a href="#">Back to RSVP</a></nav>
+<nav class="book-links" aria-label="Guestbook">
+  <a href="#note" class="leave">Leave a note</a>
+  <a href="#" class="return" aria-label="Back to RSVP"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8H2m5-5L2 8l5 5"/></svg>RSVP</a>
+</nav>
 <div id="entries" tabindex="-1" aria-live="polite"></div>
 </section>
 <section id="compose" hidden>
