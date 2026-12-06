@@ -23,6 +23,7 @@ p{line-height:1.45}
 #landscape{position:relative;height:clamp(225px,35svh,410px);width:100%;overflow:hidden;margin-bottom:clamp(12px,2.5svh,30px)}
 .skip{position:absolute;left:-9999px}.skip:focus{left:1rem;top:1rem;z-index:4;background:var(--blue);padding:.6rem}
 #sky{width:100%;height:100%;display:block}
+#inscriptions{position:absolute;left:50%;transform:translate(-50%,-50%);pointer-events:none;fill:#523974;fill-opacity:.78;text-shadow:0 1.2px 0 #fff7dca6}
 #stars{position:absolute;inset:0;pointer-events:none}
 .star{position:absolute;pointer-events:auto;transform:translate(-50%,-50%);border:0;background:transparent;width:44px;height:44px;min-height:0;padding:0;display:grid;place-items:center;color:white;filter:drop-shadow(0 0 4px #ffc77b)}
 .star span{display:block;width:17px;height:17px;background:#fff8c9;clip-path:polygon(50% 0,59% 40%,100% 50%,59% 60%,50% 100%,41% 60%,0 50%,41% 40%);animation:pulse 4s ease-in-out infinite}
@@ -142,7 +143,12 @@ blockquote{font-size:clamp(1.2rem,2.3vw,1.55rem);line-height:1.48;letter-spacing
 </style>
 </head>
 <body>
-<div id="landscape"><a class="skip" href="#invite">Skip to invitation</a><canvas id="sky" role="img" aria-label="Two open sculptures frame the sunrise in Marfa. Each guestbook note adds a star to the sky."></canvas><div id="stars"></div></div>
+<div id="landscape"><a class="skip" href="#invite">Skip to invitation</a><canvas id="sky" role="img" aria-label="Two open sculptures frame the sunrise in Marfa. Each guestbook note adds a star to the sky."></canvas>
+<svg id="inscriptions" viewBox="-1000 -25 2000 50" width="0" height="0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" letter-spacing="0.6" role="img" aria-labelledby="leftEtching rightEtching">
+  <text id="leftEtching" x="-628" y="8">kram (sea urchin boi)</text>
+  <text id="rightEtching" x="628" y="8">emma (bucket list item)</text>
+</svg>
+<div id="stars"></div></div>
 <main>
 <section id="invite">
 <h1>Marriage and Such</h1>
@@ -806,6 +812,11 @@ function draw(){
     for(const p of [innerTop[0],innerBottom[0]])line(...pt(...p),...pt(...far(p)),cream,.65);
   }
   slab(-1);slab(1);
+  // Centre the tiny lettering on each lower rim. Vector type stays sharp on pinch zoom.
+  const inscriptions=$('inscriptions');
+  inscriptions.setAttribute('width',2*u);
+  inscriptions.setAttribute('height',.05*u);
+  inscriptions.style.top=(base-.022*u)+'px';
   // Fine grain breaks up the gradients without downloading image assets.
   try{
   const pixels=c.getImageData(0,0,canvas.width,canvas.height),buf=pixels.data;
