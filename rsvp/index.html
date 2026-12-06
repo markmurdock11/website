@@ -6,65 +6,91 @@
 <meta name="theme-color" content="#3D1FFF">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<title>Marriage and Such · RSVP</title>
+<title>Marriage and Such · Marfa, Texas</title>
+<meta name="description" content="October 2, 2027 · Marfa, Texas. RSVP or leave a note for Mark and Emma.">
+<meta property="og:title" content="Marriage and Such">
+<meta property="og:description" content="Marfa, Texas · October 2, 2027">
 <style>
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-:root{--blue:#3D1FFF;color:white;background:var(--blue);font:100% Arial,sans-serif}
-body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
-main{margin:auto;width:min(100%,44rem);padding:clamp(1.6rem,5vh,4rem) 1.4rem;text-align:center}
-h1,h2,p,figure{margin:0}
-h1{font-size:clamp(2rem,9.25vw,4rem);letter-spacing:-.058em;line-height:1.05;text-wrap:balance}
-h2{font-size:clamp(1.8rem,6vw,2.65rem);letter-spacing:-.045em}
+:root{--blue:#3D1FFF;background:var(--blue);color:white;font:100% Arial,Helvetica,sans-serif}
+body{margin:0;min-height:100svh}
+main{text-align:center;margin:auto;padding:0 1.35rem 2rem}
+h1,h2,p,figure,blockquote{margin:0}
+h1{font-size:clamp(2rem,9.45vw,5rem);line-height:1.02;letter-spacing:-.065em;padding-right:.04em}
+h2{font-size:clamp(2rem,6vw,3rem);letter-spacing:-.055em}
 p{line-height:1.45}
-.details{margin-top:.9rem;font-size:clamp(1.06rem,3.6vw,1.25rem)}
-.art{position:relative;width:clamp(8rem,19svh,11rem);margin:0 auto 1.3rem}
-.art svg,.stamp svg{width:100%;height:auto;display:block}
-.spark{position:absolute;line-height:1;font-size:1.1rem;animation:glint 4s ease-in-out infinite}
-.s1{left:6%;top:19%}.s2{right:17%;top:5%;animation-delay:-1.7s;font-size:.75rem}
-.s3{right:6%;bottom:15%;animation-delay:-2.6s}
-@keyframes glint{0%,100%{opacity:.5;transform:scale(.72)}45%{opacity:1;transform:scale(1)}}
-@keyframes land{0%{opacity:0;transform:rotate(14deg) scale(1.6)}70%{opacity:1;transform:rotate(-3deg) scale(.95)}100%{transform:none}}
-@keyframes arrive{from{opacity:0;transform:translateY(.6rem)}to{opacity:1;transform:none}}
-.stamp{width:clamp(7rem,18svh,10rem);margin:0 auto 1.3rem;animation:land .48s ease-out}
-form,.narrow{max-width:22.5rem;margin-inline:auto}
-#rsvp{margin-top:clamp(1.7rem,4.7svh,2.8rem)}
-.kicker{font-size:1rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
-input,textarea,button{font:inherit;color:inherit;background:transparent;border:1.7px solid white;border-radius:.35rem;min-width:0;padding:.9rem}
+#landscape{position:relative;height:clamp(225px,35svh,410px);width:100%;overflow:hidden;margin-bottom:clamp(12px,2.5svh,30px)}
+.skip{position:absolute;left:-9999px}.skip:focus{left:1rem;top:1rem;z-index:4;background:var(--blue);padding:.6rem}
+#sky{width:100%;height:100%;display:block}
+#stars{position:absolute;inset:0;pointer-events:none}
+.star{position:absolute;pointer-events:auto;transform:translate(-50%,-50%);border:0;background:transparent;width:32px;height:32px;min-height:0;padding:0;display:grid;place-items:center;color:white;filter:drop-shadow(0 0 4px #ffc77b)}
+.star span{display:block;width:17px;height:17px;background:#fff8c9;clip-path:polygon(50% 0,59% 40%,100% 50%,59% 60%,50% 100%,41% 60%,0 50%,41% 40%);animation:pulse 4s ease-in-out infinite}
+.star:is(:hover,:focus-visible) span{animation:none;transform:scale(1.6)}
+@keyframes pulse{50%{transform:scale(.7);opacity:.8}}
+.details{margin:1rem auto 0;display:flex;align-items:center;justify-content:center;gap:.75rem;font-size:clamp(1rem,3vw,1.22rem)}
+.details svg{width:1.9em;height:1.8em}
+form,.narrow{width:min(100%,23rem);margin-inline:auto}
+#rsvp{margin-top:clamp(2.1rem,5.6svh,3.75rem)}
+.kicker{font-size:1rem;letter-spacing:.18em;padding-left:.18em}
+input,textarea,button,.primary{font:inherit;color:inherit;background:transparent;border:1.5px solid white;border-radius:3px;padding:.95rem;min-width:0}
 input,textarea{display:block;width:100%;font-size:1.125rem;line-height:1.35}
-input::placeholder,textarea::placeholder{color:white;opacity:.9}
-input[type=email]{border:0;border-bottom:2px solid white;border-radius:0;padding:.82rem .1rem;margin:.5rem 0 1.25rem}
-textarea{resize:vertical;min-height:7rem}
-button{cursor:pointer;font-weight:bold;touch-action:manipulation;min-height:3.2rem}
+input::placeholder,textarea::placeholder{color:white;opacity:.88}
+#rsvp input[type=email]{border:0;border-bottom:1px solid white;border-radius:0;padding:.85rem .05rem;margin:.6rem 0 clamp(2.1rem,4.7svh,3rem)}
+textarea{resize:vertical;min-height:8rem}
+button,.primary{cursor:pointer;font-weight:bold;touch-action:manipulation;min-height:3.25rem}
 button:disabled{opacity:.65;cursor:wait}
-.pair{display:flex;gap:.85rem}.pair button{flex:1;font-size:1.18rem}
-:focus-visible{outline:3px solid #fff;outline-offset:4px}
-a,.link{color:inherit;font-size:1rem;text-underline-offset:.25em;text-decoration:underline}
-.link{border:none;padding:.7rem .45rem;min-height:2.75rem;font-weight:400}
-nav{margin-top:1.45rem}
-nav a{display:inline-block;padding:.65rem}
-@media(hover:hover){button:not(.link):hover,.solid{background:white;color:var(--blue)}a:hover,.link:hover{text-decoration-thickness:2px}}
-.solid{background:white;color:var(--blue);width:100%;font-size:1.08rem}
-#thanks p,#bookIntro{margin:.8rem auto 1.3rem}
-#write{margin:1.25rem auto 0;text-align:left;animation:arrive .25s ease-out}
-#write label{display:block;font-weight:bold;margin:1rem 0 .45rem}
-#write small{display:block;margin:.6rem 0 1.1rem;line-height:1.45;font-size:.95rem}
+.pair{display:flex;gap:1rem}.pair button{flex:1;font-size:1.16rem}
+:focus-visible{outline:3px solid white;outline-offset:4px}
+a,.link{color:inherit;text-underline-offset:.26em;text-decoration-thickness:1px}
+.link{border:0;text-decoration:underline;padding:.8rem .5rem;min-height:2.8rem;font-weight:400}
+nav{margin-top:1.5rem;display:flex;justify-content:center;gap:.65rem}
+nav a,.back{display:inline-block;padding:.85rem .45rem}
+.primary{display:inline-block;color:var(--blue);background:white;text-decoration:none;text-align:center;width:100%}
+@media(hover:hover){.pair button:hover{background:white;color:var(--blue)}a:hover,.link:hover{text-decoration-thickness:2px}.primary:hover{background:#fff4d0}}
+#thanks,#book,#compose{padding-top:clamp(2.8rem,10svh,7rem)}
+.stamp{display:block;width:8rem;margin:0 auto 1.8rem;animation:land .42s ease-out}
+.stamp svg{width:100%;height:auto;display:block}
+@keyframes land{from{opacity:0;transform:rotate(9deg) scale(1.2)}}
+.sub{margin:.9rem auto 1.8rem;max-width:26rem}
+#write{text-align:left}
+#write label{display:block;margin:1rem 0 .45rem}
+#write small{display:block;margin:.75rem 0 1.25rem;line-height:1.45;font-size:.96rem}
 #notice{margin:1rem auto;max-width:25rem}
-#entries{margin:1.25rem auto;max-width:29rem}
-figure{border-top:1px solid #ffffff66;padding:1.7rem .25rem;animation:arrive .35s ease-out;overflow-wrap:anywhere}
-blockquote{font-size:clamp(1.2rem,4vw,1.55rem);letter-spacing:-.015em;line-height:1.38;margin:0;white-space:pre-wrap}
-figcaption{margin-top:.8rem;font-weight:bold}
-#book .stamp{width:6rem}
-#bookIntro{max-width:24rem}
-#bookBack{display:inline-block;padding:.9rem}
-#posted{margin:1rem auto}
+#entries{margin:2rem auto 0;max-width:31rem}
+figure{border-top:1px solid #ffffff55;padding:2rem .5rem;overflow-wrap:anywhere;scroll-margin-top:2rem}
+figure:focus{outline:none;background:#ffffff10}figure:focus .mark{transform:scale(1.6)}
+.mark{display:block;color:#fff2aa;margin-bottom:1rem}
+blockquote{font-size:clamp(1.25rem,4vw,1.7rem);letter-spacing:-.02em;line-height:1.35;white-space:pre-wrap}
+figcaption{margin-top:.9rem}
 .trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media(max-width:560px){#landscape{height:clamp(205px,32svh,300px);margin-bottom:1.2rem}.details{gap:.55rem}#rsvp{margin-top:2.4rem}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
 <body>
+<div id="landscape"><a class="skip" href="#invite">Skip to invitation</a><canvas id="sky" role="img" aria-label="Two open sculptures frame the sunrise in Marfa. Each guestbook note adds a star to the sky."></canvas><div id="stars"></div></div>
 <main>
-<template id="seal"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 224" role="img" aria-label="Marfa, Texas · October 2, 2027">
+<section id="invite">
+<h1>Marriage and Such</h1>
+<p class="details"><span>Marfa, Texas</span> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 196 186" role="img" aria-labelledby="map-title">
+  <title id="map-title">Marfa, Texas</title>
+  <g fill="none" stroke="#fff" stroke-linejoin="round" stroke-linecap="round">
+    <path stroke-width="6" d="M56.4 6.1H99V37.8C102 38 102 41.7 105 40.4L109 40.5Q110 45 113 43.6L120 45.8Q124 43 129 49Q132 46 139 51L142 48Q144 50 147 49.7L150 52Q154 48 159 49L166 47.8Q170 48.6 171 51L178 54.4L182.5 54V80C186 83 185 88 188.5 92.5Q191 98 187 103Q186 107 187 110L184.3 117L175.8 120L172.7 116.5L169 119.5L171 123.5Q165 132 155 135L149 135.8L149.5 138Q138 143 135 157Q132 167 138 178L134 179.5Q131 176 124 177C121 173 114 174 111 169L107 160Q107 152 101 148Q99 143 95 141L90 129Q89 125 84 122L79 116.7L68 115Q62 115 59.5 121L56 128Q55 131 51 128L40 122Q33.7 118 33.5 110L29 101.5L23 98Q17 91 12 88L6 80H56.3Z"/>
+    <circle cx="42.8" cy="107.4" r="8" fill="white" stroke="none"/>
+  </g>
+</svg> <time datetime="2027-10-02">October 2, 2027</time></p>
+<form id="rsvp" aria-label="RSVP" action="https://purple-rsvp-yes-no.markmurdock11.chatgpt.site/api/rsvp" method="post">
+<h2 class="kicker">RSVP</h2>
+<input name="email" type="email" autocomplete="email" autocapitalize="none" placeholder="Email address" aria-label="Email address" maxlength="254" required>
+<label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+<div class="pair" role="group" aria-label="Will you attend?"><button name="answer" value="Yes">Yes</button><button name="answer" value="No">No</button></div>
+</form>
+<p id="savedLink" style="margin-top:2rem" hidden><a href="#">View your RSVP</a></p>
+<nav><a href="#guestbook" id="read">Guestbook</a><a href="#note" class="leave">Leave a note</a></nav>
+</section>
+<section id="thanks" hidden>
+<div class="stamp"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 224" role="img" aria-label="Marfa, Texas · October 2, 2027">
 <title>A wedding postmark for Marfa, Texas</title>
 <g transform="translate(112 112) rotate(-9)" fill="white">
 <g fill="none" stroke="white">
@@ -94,61 +120,35 @@ figcaption{margin-top:.8rem;font-weight:bold}
 <path transform="translate(-84 8)" d="M0 -7Q1 -1 6 0Q1 1 0 7Q-1 1 -6 0Q-1 -1 0 -7"/><path transform="translate(84 8)" d="M0 -7Q1 -1 6 0Q1 1 0 7Q-1 1 -6 0Q-1 -1 0 -7"/>
 <g transform="scale(.585) translate(-99 -91)">
 <path d="M56.5 6H99V38C108 41 110 45 121 45Q125 44 129 49Q133 46 138 51L142 49Q147 49 151 52Q162 45 171 51L182.5 54V80Q193 95 187 105L184 117L173 119Q169 118 170 124Q164 132 149 136C136 143 129 161 138 178Q125 180 112 170L104 151Q91 136 88 125C81 117 77 114 65 116Q61 117 58 125L54 129L41 123Q34 118 33 110L29 102Q16 94 6 80H56.5Z" fill="none" stroke="white" stroke-linejoin="round" stroke-width="4"/>
-<path transform="translate(42.8 107.4)" d="M0 1C-3 -2 -10 -7 -10 -12C-10 -18 -3 -20 0 -15C3 -20 10 -18 10 -12C10 -7 3 -2 0 1Z"/>
-</g></g></svg></template>
-<section id="invite">
-<div class="art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 196 186" role="img" aria-labelledby="map-title">
-  <title id="map-title">Marfa, Texas</title>
-  <g fill="none" stroke="#fff" stroke-linejoin="round" stroke-linecap="round">
-    <path stroke-width="2.3" d="M56.4 6.1H99V37.8C102 38 102 41.7 105 40.4L109 40.5Q110 45 113 43.6L120 45.8Q124 43 129 49Q132 46 139 51L142 48Q144 50 147 49.7L150 52Q154 48 159 49L166 47.8Q170 48.6 171 51L178 54.4L182.5 54V80C186 83 185 88 188.5 92.5Q191 98 187 103Q186 107 187 110L184.3 117L175.8 120L172.7 116.5L169 119.5L171 123.5Q165 132 155 135L149 135.8L149.5 138Q138 143 135 157Q132 167 138 178L134 179.5Q131 176 124 177C121 173 114 174 111 169L107 160Q107 152 101 148Q99 143 95 141L90 129Q89 125 84 122L79 116.7L68 115Q62 115 59.5 121L56 128Q55 131 51 128L40 122Q33.7 118 33.5 110L29 101.5L23 98Q17 91 12 88L6 80H56.3Z"/>
-    <path fill="#fff" stroke="none" d="M43.1 113.3C41 110.6 35.2 107.7 36.1 103.8C36.8 100.7 40.5 100.4 42.5 104C44.6 99.6 49.9 100.1 49.4 104.1C49.1 107.2 44.9 110.2 43.1 113.3Z"/>
-    <path stroke-width="1.55" d="M72 98C66 105 58 106 53.8 106.3M58.1 102.6L53.8 106.3L59.1 108.6"/>
-    <g stroke-width="2.2" transform="translate(-1 7) rotate(-8 114 86)">
-      <path d="M70 78C72 72 79 62 82 64C85 66 77 91 76 95C81 85 94 62 97 63C100 64 91 87 92 93C97 83 111 61 114 63C117 65 103 92 110 93Q112 94 116 90"/>
-      <path d="M126 85C123 79 114 88 116 93C118 96 124 88 127 83C123 94 126 97 133 87L135 83L132 94Q137 81 142 83Q140 89 146 86"/>
-      <path transform="translate(3 0)" d="M142 111C140 104 150 70 157 71C163 72 151 85 146 87M141 90Q149 88 155 86M164 85C161 80 152 89 154 93C156 96 162 88 165 83C161 94 165 96 172 88"/>
-    </g>
-  </g>
-</svg>
-<span aria-hidden="true" class="spark s1">✦</span><span aria-hidden="true" class="spark s2">✦</span><span aria-hidden="true" class="spark s3">✦</span></div>
-<h1>Marriage and Such</h1>
-<p class="details">The Mark and Emma event.<br>October 2, 2027</p>
-<form id="rsvp" aria-label="RSVP" action="https://purple-rsvp-yes-no.markmurdock11.chatgpt.site/api/rsvp" method="post">
-<h2 class="kicker">RSVP</h2>
-<input name="email" type="email" autocomplete="email" autocapitalize="none" placeholder="Email address" aria-label="Email address" maxlength="254" required>
-<label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-<div class="pair" role="group" aria-label="Will you attend?"><button name="answer" value="Yes">Yes</button><button name="answer" value="No">No</button></div>
-</form>
-</section>
-<section id="thanks" hidden>
-<div class="stamp"></div>
-<h2 id="answer" tabindex="-1"></h2>
-<p id="ack"></p>
-<div class="narrow">
-<button id="sign" class="solid" type="button">Sign the guestbook</button>
-<form id="write" action="https://purple-rsvp-yes-no.markmurdock11.chatgpt.site/api/notes" method="post" hidden>
-<input type="hidden" name="receipt"><input type="hidden" name="publish" value="yes">
-<label for="signature">Your name</label>
-<input id="signature" name="name" autocomplete="name" maxlength="70" placeholder="How you’d like to sign" required>
-<label for="message">A note for Mark and Emma</label>
-<textarea id="message" name="message" maxlength="500" placeholder="A memory, a wish, or a little advice…" required></textarea>
-<small>Anyone visiting this page can read your name and note. Your email and RSVP stay private.</small>
-<button class="solid" type="submit">Post to the guestbook</button>
-<button type="button" class="link" id="cancel">Cancel</button>
-</form>
-<div id="posted" hidden><p>Your note is in the guestbook.</p><button class="link" id="edit">Edit note</button><button class="link" id="remove">Remove note</button></div>
-<button class="link" id="change">Change RSVP</button>
-</div>
+<circle cx="42.8" cy="107.4" r="7.5"/>
+</g></g></svg></div>
+<h2 id="answer" tabindex="-1"></h2><p class="sub" id="ack"></p>
+<div class="narrow"><a href="#note" class="primary leave">Leave a note</a></div>
+<nav><a href="#sky-view">See the sky</a><a href="#guestbook">Guestbook</a><button class="link" id="change">Change RSVP</button></nav>
 </section>
 <section id="book" hidden>
-<div class="stamp"></div>
 <h2 tabindex="-1">Guestbook</h2>
-<p id="bookIntro">Notes for Mark and Emma</p>
-<div id="entries"></div>
-<a href="#" id="bookBack">Back to RSVP</a>
+<p class="sub">Each note for Mark and Emma adds a star to the sky over Marfa.</p>
+<div class="narrow"><a href="#note" class="primary leave">Leave a note</a></div>
+<a href="#sky-view" class="back">See the sky</a><a href="#" class="back">RSVP</a>
+<div id="entries" aria-live="polite"></div>
+</section>
+<section id="compose" hidden>
+<h2 tabindex="-1" id="noteTitle">Leave a note</h2>
+<p class="sub">For Mark and Emma</p>
+<form id="write" action="https://purple-rsvp-yes-no.markmurdock11.chatgpt.site/api/notes" method="post">
+<input type="hidden" name="receipt"><input type="hidden" name="publish" value="yes"><input type="hidden" name="standalone" value="yes">
+<label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+<label for="signature">Your name</label><input id="signature" name="name" autocomplete="name" maxlength="70" required>
+<div id="contact"><label for="privateEmail">Email address (private)</label><input id="privateEmail" type="email" name="email" autocomplete="email" maxlength="254"></div>
+<label for="message">Your note</label><textarea id="message" name="message" maxlength="500" required></textarea>
+<small>Anyone can read your name and note in the guestbook. Your email and RSVP stay private.</small>
+<button id="publish" class="primary" type="submit">Post to the guestbook</button>
+</form>
+<button class="link" id="remove" hidden>Remove my note</button>
+<nav><a href="#guestbook">Guestbook</a><a href="#">Back to RSVP</a></nav>
 </section>
 <p id="notice" role="status" hidden></p>
-<nav><a href="#guestbook" id="read">Read the guestbook</a></nav>
 <noscript>Turn on JavaScript to see your confirmation and sign the guestbook.</noscript>
 </main>
 <script>
@@ -156,39 +156,51 @@ const $=id=>document.getElementById(id);
 const endpoint=['kram.bio','www.kram.bio'].includes(location.hostname)?'https://purple-rsvp-yes-no.markmurdock11.chatgpt.site':location.origin;
 const rsvp=$('rsvp'),write=$('write');
 rsvp.action=endpoint+'/api/rsvp';write.action=endpoint+'/api/notes';
-document.querySelectorAll('.stamp').forEach(el=>el.append($('seal').content.cloneNode(true)));
-let state={},feed=null,canFetch=endpoint===location.origin,busy=false,sequence=0;
+let state={},feed=null,canFetch=endpoint===location.origin,busy=false,sequence=0,selected=null;
 try{state=JSON.parse(sessionStorage.getItem('wedding')||'{}')||{}}catch{}
+if(state.posted&&!state.noteKey)state.noteKey=state.receipt;
 function save(){try{sessionStorage.setItem('wedding',JSON.stringify(state))}catch{}}
 function notice(msg=''){$('notice').textContent=msg;$('notice').hidden=!msg}
 function page(id){
-  for(const key of ['invite','thanks','book'])$(key).hidden=key!==id;
-  $('read').hidden=id==='book';notice();
-  window.scrollTo(0,0);
+  for(const key of ['invite','thanks','book','compose'])$(key).hidden=key!==id;
+  $('landscape').hidden=id!=='invite';
+  document.querySelectorAll('.leave').forEach(a=>a.textContent=state.posted?'Edit my note':'Leave a note');
+  notice();window.scrollTo(0,0);
+  const heading=$(id).querySelector('h2[tabindex]');if(heading)heading.focus({preventScroll:true});
+  if(id==='invite'){
+    rsvp.hidden=!!state.answer;$('savedLink').hidden=!state.answer;
+    draw();
+  }
 }
-function thanks(){
-  page('thanks');
+function home(){
+  if(!state.answer){page('invite');return}
   const yes=state.answer==='Yes';
   $('answer').textContent=yes?'See you in Marfa!':'We’ll miss you!';
-  $('ack').textContent=yes?'You’re on the list for October 2, 2027.':'Thanks for letting us know. We’ll be thinking of you.';
-  write.elements.receipt.value=state.receipt||'';
-  write.hidden=true;$('sign').hidden=!state.receipt||!!state.posted;
-  $('posted').hidden=!state.posted;
-  $('answer').focus({preventScroll:true});
+  $('ack').textContent=yes?'October 2, 2027. We can’t wait.':'Thanks for letting us know. We’ll be thinking of you.';
+  page('thanks');
 }
 function compose(){
-  $('sign').hidden=true;$('posted').hidden=true;write.hidden=false;notice();
+  if(!state.noteKey)state.noteKey=state.receipt||crypto.randomUUID()+crypto.randomUUID();
+  save();
+  const needEmail=!!(!state.posted&&(!state.receipt||state.receipt!==state.noteKey||state.needEmail));
+  $('contact').hidden=!needEmail;$('privateEmail').required=needEmail;$('privateEmail').disabled=!needEmail;
+  $('privateEmail').value=state.email||'';
   $('signature').value=state.name||'';$('message').value=state.message||'';
-  $('signature').focus();
+  write.elements.receipt.value=state.noteKey;
+  $('remove').hidden=!state.posted;$('noteTitle').textContent=state.posted?'Edit your note':'Leave a note';
+  $('publish').textContent=state.posted?'Update my note':'Post to the guestbook';
+  page('compose');
 }
 function renderNotes(rows){
   const entries=$('entries');entries.replaceChildren();
-  if(!rows.length){const p=document.createElement('p');p.textContent=state.receipt?'Be the first to leave a note.':'Be the first to leave a note after you RSVP.';entries.append(p)}
+  if(!rows.length){const p=document.createElement('p');p.textContent='Be the first to sign.';entries.append(p)}
   for(const row of rows){
-    const fig=document.createElement('figure'),quote=document.createElement('blockquote'),by=document.createElement('figcaption');
-    quote.textContent=row.message;by.textContent='— '+row.name;fig.append(quote,by);entries.append(fig);
+    const fig=document.createElement('figure'),quote=document.createElement('blockquote'),by=document.createElement('figcaption'),mark=document.createElement('span');
+    mark.className='mark';mark.textContent='✦';mark.setAttribute('aria-hidden','true');
+    quote.textContent=row.message;by.textContent='— '+row.name;fig.tabIndex=-1;fig.append(mark,quote,by);entries.append(fig);
   }
   $('read').textContent=rows.length?'Guestbook ('+rows.length+')':'Guestbook';
+  placeStars();
 }
 async function refresh(){
   const n=++sequence;
@@ -201,39 +213,46 @@ async function refresh(){
   }catch{
     if(n!==sequence||feed!==null)return;
     $('entries').textContent='The guestbook couldn’t load. ';
-    const a=document.createElement('a');a.href=endpoint+'/#guestbook';a.textContent='Open guestbook';$('entries').append(a);
+    const a=document.createElement('a');a.href=endpoint+'/#guestbook';a.textContent='Try again';$('entries').append(a);
   }
 }
 function book(){
-  page('book');$('book').querySelector('h2').focus({preventScroll:true});
-  $('bookBack').textContent=state.receipt&&!state.posted?'Sign the guestbook':state.answer?'Back to your RSVP':'RSVP';
+  page('book');
   if(feed!==null)renderNotes(feed);else $('entries').textContent='Opening the guestbook…';
+  if(selected!==null){
+    const fig=$('entries').children[selected];selected=null;
+    if(fig){fig.focus({preventScroll:true});fig.scrollIntoView({block:'center'})}
+  }
   refresh();
 }
 function result(code){
   if(code==='posted'||code==='removed'){
-    state.posted=code==='posted';save();thanks();refresh();
-    if(state.posted){feed=null; $('entries').textContent='Opening the guestbook…';location.hash='guestbook'}else notice('Your note was removed.');
-    return;
+    state.posted=code==='posted';state.needEmail=false;
+    if(!state.posted){delete state.noteKey;delete state.message}
+    save();feed=null;history.replaceState(null,'','#guestbook');book();
+    notice(state.posted?'Your note is in the guestbook.':'Your note was removed.');return;
   }
-  thanks();
-  if(code==='expired'){notice('Please RSVP again to sign the guestbook.');return}
-  if(code==='hidden'){notice('This note is hidden by the hosts.');return}
-  compose();notice(code==='invalid-note'?'Add your name and a note without email addresses.':'Your RSVP is saved. We couldn’t post your note. Please try again.');
+  if(code==='expired'||code==='invalid-email')state.needEmail=true;
+  history.replaceState(null,'','#note');compose();
+  notice(({'invalid-email':'Please enter a valid email address.',expired:'Enter your email to post your note.',hidden:'The hosts have hidden this note.','invalid-note':'Add your name and a note without email addresses.'})[code]||'Please try again.');
+}
+function answered(answer,receipt){
+  state.answer=answer;state.receipt=receipt;
+  if(!state.posted){state.noteKey=receipt;state.needEmail=false}
+  save();history.replaceState(null,'',location.pathname);home();
 }
 function route(){
   const [key,receipt]=location.hash.slice(1).split('/');
+  if(key==='sky-view'||key==='invite'){page('invite');if(key==='invite')$(state.answer?'savedLink':'rsvp').querySelector('a,input').focus();return}
   if(key==='guestbook'){book();return}
+  if(key==='note'){compose();return}
   if(key)history.replaceState(null,'',location.pathname+location.search);
-  if(key==='yes'||key==='no'){state={answer:key==='yes'?'Yes':'No',receipt};save();thanks();return}
-  if(['posted','removed','expired','hidden','invalid-note'].includes(key)){result(key);return}
+  if(key==='yes'||key==='no'){answered(key==='yes'?'Yes':'No',receipt);return}
+  if(['posted','removed','expired','hidden','invalid-note','invalid-email'].includes(key)){result(key);return}
   if(key==='invalid'||key==='error'){page('invite');notice(key==='invalid'?'Enter a valid email and choose Yes or No.':'Couldn’t save your RSVP. Please try again.');return}
-  if(state.answer)thanks();else page('invite');
+  home();
 }
-$('bookBack').onclick=e=>{e.preventDefault();history.replaceState(null,'',location.pathname);route();if(state.receipt&&!state.posted)compose()};
-$('sign').onclick=$('edit').onclick=compose;
-$('cancel').onclick=thanks;
-$('change').onclick=()=>{state={};save();page('invite');rsvp.elements.email.focus()};
+$('change').onclick=()=>{delete state.answer;save();home();rsvp.elements.email.focus()};
 rsvp.elements.email.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();if(rsvp.reportValidity())rsvp.querySelector('button').focus()}};
 async function send(form,data){
   if(busy)return;
@@ -245,7 +264,7 @@ async function send(form,data){
     const body=await res.json();
     if(form===rsvp){
       if(!res.ok||!body.receipt){notice(body.error==='invalid'?'Enter a valid email address.':'Couldn’t save your RSVP. Please try again.');return}
-      state={answer:body.answer,receipt:body.receipt};save();thanks();
+      answered(body.answer,body.receipt);
     }else if(body.state)result(body.state);else throw Error();
   }catch{notice('We couldn’t confirm the save. Please try again.');canFetch=false}
   finally{busy=false;buttons.forEach(b=>b.disabled=false)}
@@ -255,20 +274,139 @@ rsvp.onsubmit=e=>{
   if(!canFetch)return;
   e.preventDefault();const data=new URLSearchParams(new FormData(rsvp));data.set('answer',e.submitter.value);send(rsvp,data);
 };
-write.onsubmit=e=>{
-  state.name=$('signature').value;state.message=$('message').value;save();
-  if(!canFetch)return;
-  e.preventDefault();send(write,new URLSearchParams(new FormData(write)));
-};
+function draft(){state.name=$('signature').value;state.message=$('message').value;state.email=$('privateEmail').value;save()}
+write.oninput=draft;
+write.onsubmit=e=>{draft();if(!canFetch)return;e.preventDefault();send(write,new URLSearchParams(new FormData(write)))};
 $('remove').onclick=()=>{
   if(!confirm('Remove your note from the guestbook?'))return;
-  if(canFetch)send(write,new URLSearchParams({receipt:state.receipt,action:'remove'}));
-  else{const f=document.createElement('form');f.method='post';f.action=write.action;for(const [name,value] of Object.entries({receipt:state.receipt,action:'remove'})){const i=document.createElement('input');i.type='hidden';i.name=name;i.value=value;f.append(i)}document.body.append(f);f.submit()}
+  if(canFetch)send(write,new URLSearchParams({receipt:state.noteKey,action:'remove'}));
+  else{const f=document.createElement('form');f.method='post';f.action=write.action;for(const [name,value] of Object.entries({receipt:state.noteKey,action:'remove'})){const i=document.createElement('input');i.type='hidden';i.name=name;i.value=value;f.append(i)}document.body.append(f);f.submit()}
 };
 addEventListener('hashchange',route);
 addEventListener('pageshow',e=>{if(e.persisted)route()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
 setInterval(()=>{if(!document.hidden)refresh()},20000);
+// Marfa at first light. The terrain and print texture repeat on every visit.
+// Each signed note contributes one separate, selectable point of light.
+function randomStream(seed){
+  return ()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296};
+}
+function hash(s){let n=2166136261;for(const ch of s)n=Math.imul(n^ch.codePointAt(0),16777619);n=Math.imul(n^(n>>>16),0x7feb352d);n=Math.imul(n^(n>>>15),0x846ca68b);return (n^(n>>>16))>>>0}
+let dimensions='',geometry;
+function draw(){
+  const canvas=$('sky'),w=canvas.clientWidth,h=canvas.clientHeight;
+  if(!w||!h)return;
+  const d=Math.min(2.5,window.devicePixelRatio||1.5),key=[w,h,d].join('/');
+  if(key===dimensions){placeStars();return}
+  dimensions=key;canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);
+  const c=canvas.getContext('2d'),rand=randomStream(20271002),u=Math.min(h,w/2.85),mid=w/2,base=h*.795,hor=base-u*.137;
+  geometry={w,h,u,base,hor};c.scale(d,d);
+  const blue='#3D1FFF',cream='#fff9de';
+  function gradient(g,stops){for(const [at,col] of stops)g.addColorStop(at,col);return g}
+  function polygon(points,fill,stroke,width=1){
+    c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();
+    if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=width;c.stroke()}
+  }
+  function line(x,y,a,b,color,width){c.beginPath();c.moveTo(x,y);c.lineTo(a,b);c.strokeStyle=color;c.lineWidth=width;c.stroke()}
+  c.fillStyle=blue;c.fillRect(0,0,w,h);
+  c.fillStyle=gradient(c.createLinearGradient(0,0,0,hor),[[0,blue],[.23,blue],[.49,'#5838ff'],[.7,'#9970ff'],[.86,'#ff91ac'],[.97,'#ffc48a'],[1,'#fff2b0']]);c.fillRect(0,0,w,hor+1);
+  c.save();c.translate(mid,hor);c.scale(Math.max(u*1.6,w*.43),h*.48);
+  c.fillStyle=gradient(c.createRadialGradient(0,0,0,0,0,1),[[0,'#fff4ab'],[.2,'#ffb874e6'],[.48,'#ff83987c'],[1,'#fa6ac000']]);c.fillRect(-1,-1,2,2);c.restore();
+  // Thin, increasingly dense bands of light near the horizon.
+  for(let y=0;y<hor;y+=2.4){const f=y/hor;line(0,y,w,y,'rgba(52,12,234,'+(.32*f*f)+')',.85)}
+  const sunY=hor-.056*u;
+  c.fillStyle=cream;c.beginPath();c.arc(mid,sunY,.115*u,0,Math.PI*2);c.fill();
+  function noise(x,k){let i=Math.floor(x),t=x-i;t=t*t*(3-2*t);return ((1-t)*hash(k+'/'+i)+t*hash(k+'/'+(i+1)))/4294967296-.5}
+  for(let layer=0;layer<4;layer++){
+    const pts=[];
+    for(let x=0;x<=w+1;x+=.75){
+      const t=(x-mid)/u,slope=Math.min(1,Math.abs(t)*.91);
+      const ridge=.095*noise(t*2,layer)+.059*noise(t*5,layer+7)+.019*noise(t*18,layer+11)+.009*noise(t*54,layer+13)+.004*noise(t*118,layer+33);
+      const y=hor+u*(.018+layer*.025-slope*(.116-layer*.02)+ridge*(.18+.82*slope));
+      pts.push([x,y]);
+    }
+    polygon([...pts,[w,h],[0,h]],['#b48cfa','#8361fa','#6041f8',blue][layer]);
+    c.save();c.clip();
+    for(let y=hor-.25*u;y<base;y+=2.1)line(0,y,w,y,'#3D1FFF88',.8);
+    c.restore();
+  }
+  c.fillStyle=blue;c.fillRect(0,base-.022*u,w,h-base+.022*u);
+  // Ground is drawn as broken horizontal marks, like a two-colour print.
+  for(let i=0;i<w*9;i++){
+    const t=rand()**1.9,x=rand()*w,y=base+u*(t*.226-.035);
+    if(y>h-2)continue;
+    const fade=.72*(1-t)**2*Math.min(1,(h-y)/(.12*u));
+    c.fillStyle='rgba(255,219,182,'+(fade*(.2+.62*rand()))+')';
+    c.fillRect(x,y,(1+rand()*8)*(.5+1.3*t),.35+rand()*.65);
+  }
+  function slab(side){
+    const pt=(x,y)=>[mid+side*x*u,base-y*u];
+    const face=(a,b,col,edge=null,lw=1)=>polygon([...a,...b.slice().reverse()].map(v=>pt(...v)),col,edge,lw);
+    const paint=(a,b,from,to,axis,density)=>{
+      const p=pt(...a[0]),q=pt(...b[1]);
+      const g=gradient(c.createLinearGradient(p[0],p[1],axis?q[0]:p[0],axis?p[1]:q[1]),[[0,from],[1,to]]);
+      face(a,b,g);c.save();c.clip();
+      for(let x=mid-u*1.6;x<mid+u*1.6;x+=density)line(x,0,x,h,'#3814dbad',.7);
+      c.restore();
+    };
+    // Matching openings look toward the same vanishing point.
+    const A=.293,B=.963,H=.51,T=.044,K=.76,V=.137;
+    const far=([x,y])=>[x*K,V+(y-V)*K];
+    const top=[[A,H],[B,H]],bottom=[[A,0],[B,0]],innerTop=[[A+T,H-T],[B-T,H-T]],innerBottom=[[A+T,T],[B-T,T]];
+    const wall=[top[0],bottom[0]],jamb=[innerTop[1],innerBottom[1]];
+    const shadow=gradient(c.createLinearGradient(0,base,0,h),[[0,'#2004b7c9'],[1,'#3D1FFF00']]);
+    face(bottom,[[A+.46,-.23],[B+.89,-.23]],shadow);
+    
+    paint(jamb,jamb.map(far),'#ffaf9d','#fff3b6',true,1.85);
+    paint(innerTop,innerTop.map(far),'#2305bd','#9370ff',false,2.6);
+    paint(innerBottom,innerBottom.map(far),'#ffe8bb','#fb87a7',false,1.55);
+    paint(wall,wall.map(far),'#ff8c7f','#fff7bf',true,1.9);
+    const rim=gradient(c.createLinearGradient(...pt(A,H),...pt(B,0)),[[0,cream],[.46,'#ffe5db'],[1,'#b89eff']]);
+    face(top,innerTop,rim);face(innerBottom,bottom,rim);
+    face([top[0],innerTop[0]],[bottom[0],innerBottom[0]],rim);
+    face([innerTop[1],top[1]],[innerBottom[1],bottom[1]],rim);
+    for(const [a,b] of [[top,bottom],[innerTop,innerBottom],[wall,wall.map(far)],[jamb,jamb.map(far)]])face(a,b,null,'#fff8dc',Math.max(.55,u*.0027));
+    for(const p of [innerTop[0],innerBottom[0]])line(...pt(...p),...pt(...far(p)),cream,.65);
+  }
+  slab(-1);slab(1);
+  // Fine grain breaks up the gradients without downloading image assets.
+  try{
+  const pixels=c.getImageData(0,0,canvas.width,canvas.height),buf=pixels.data;
+  for(let i=0;i<buf.length;i+=4){
+    const y=Math.floor(i/4/canvas.width)/d;
+    const f=Math.min(1,y/(h*.25),(h-y)/(h*.18));
+    const n=(rand()+rand()-1)*30*f;
+    for(let k=0;k<3;k++)buf[i+k]+=n;
+  }
+  c.putImageData(pixels,0,0);
+  }catch{/* Pixel access may be disabled. Keep the untextured drawing. */}
+  placeStars();
+}
+function placeStars(){
+  if(!geometry||!feed||$('landscape').hidden)return;
+  const {w,h,u,base,hor}=geometry,placed=[],sky=$('stars');sky.replaceChildren();
+  for(let i=feed.length-1;i>=0;i--){
+    const row=feed[i],rand=randomStream(hash(row.name+'\n'+row.message));
+    let best=null;
+    for(let j=0;j<160;j++){
+      const x=24+rand()*(w-48),y=22+rand()*(hor-.13*u-42),dx=Math.abs(x-w/2);
+      if(y>base-.51*u-14&&dx>u*.21-12&&dx<u*.97+12)continue;
+      if(dx<.21*u&&y>hor-.22*u)continue;
+      const gap=Math.min(50,...placed.map(p=>Math.hypot(p.x-x,p.y-y)));
+      if(!best||gap>best.gap)best={x,y,gap};
+      if(gap>=43)break;
+    }
+    if(!best)continue;
+    placed.push(best);
+    const b=document.createElement('button');b.className='star';b.type='button';
+    b.style.left=best.x+'px';b.style.top=best.y+'px';b.title='Read the note from '+row.name;
+    b.setAttribute('aria-label',b.title);b.tabIndex=0;
+    const dot=document.createElement('span');dot.style.animationDelay=(-rand()*4)+'s';b.append(dot);
+    b.onclick=()=>{selected=i;location.hash='guestbook'};sky.append(b);
+  }
+}
+addEventListener('resize',draw);
+
 route();refresh();
 </script>
 </body>
