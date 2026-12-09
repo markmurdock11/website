@@ -76,7 +76,7 @@
     'video-359173007'
   ];
   readingOrder.splice(6, 0, 'x-second-brain', 'x-social-network-features');
-  readingOrder.push('x-tech-founder-beer-matrix', 'near-bag-experience', 'cheeky-pint-matrix');
+  readingOrder.push('x-tech-founder-beer-matrix', 'stock-picking-game', 'near-bag-experience', 'cheeky-pint-matrix');
   const rank = new Map(readingOrder.map((slug, position) => [slug, position]));
   const displayTitles = {
     'kurate-4-internal-tech-emails':'Internal Tech Emails',
@@ -199,6 +199,7 @@
     { slug:'x-tech-founder-beer-matrix', title:'The Tech Founder Beer Matrix', category:'work', kind:'post', publisher:'2.7M views on X', url:'https://x.com/kramnotmark/status/2109925155397149145', external:true, viral:true }
   ];
   const games = [
+    { slug:'stock-picking-game', title:'Stock Picking Game', subtitle:'It’s 2016. You have $10,000, ten years, and three stock tips a year. How much can you make?', category:'games', kind:'game', url:'/stock-picking-game/', action:'Play game' },
     { slug:'near-bag-experience', title:'The Near-Bag Experience', subtitle:'A startup equity game by Kram + Emma.', category:'games', kind:'game', url:'/near-bag-experience/', action:'Play game' },
     { slug:'cheeky-pint-matrix', title:'The Tech Founder Beer Matrix', subtitle:'Make your own beer chugger matrix. Drag the founders, add someone new, and export your chart.', category:'games', kind:'game', url:'/cheeky-pint-matrix/', action:'Open matrix' }
   ];

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#dedde6">
+<title>Stock Picking Game · Kram</title>
+<meta name="description" content="It’s 2016. You have $10,000 and ten years of real market history ahead. Pick a stock each year or do nothing. How much can you make?">
+<link rel="canonical" href="https://kram.bio/stock-picking-game/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kram.bio/stock-picking-game/">
+<meta property="og:title" content="Stock Picking Game">
+<meta property="og:description" content="$10,000. Ten years. Real stocks. Real returns. How much can you make?">
+<meta property="og:image" content="https://kram.bio/stock-picking-game/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="jersey.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="game.css">
+<script defer src="icons.js"></script>
+<script defer src="returns.js"></script>
+<script defer src="news.js"></script>
+<script defer src="market.js"></script>
+<script defer src="game.js"></script>
+</head>
+<body>
+<header>
+  <nav aria-label="Game menu">
+    <a href="/" id="home">kram.bio</a>
+    <button data-action="help">How to play</button>
+    <button data-action="history">History</button>
+    <button data-action="classroom">Classroom</button>
+    <button data-action="restart">Restart</button>
+    <button id="sound" data-action="sound" aria-label="Game sounds" aria-pressed="false">Sound off</button>
+    <time id="clock" title="New York time"></time>
+  </nav>
+</header>
+<main>
+  <article class="window" aria-labelledby="title">
+    <div class="bar"><h1 id="title">Stock Picking Game</h1><span id="year"></span></div>
+    <div id="screen" tabindex="-1"><noscript>Turn on JavaScript to play.</noscript></div>
+    <footer><span id="status"></span><span>Idea by <a href="https://x.com/nateliason/status/2130756132327108785" target="_blank" rel="noopener">Nat Eliason</a></span></footer>
+  </article>
+</main>
+<dialog aria-labelledby="dialog-title" class="window">
+  <div class="bar"><h2 id="dialog-title"></h2><button data-action="close" aria-label="Close"></button></div>
+  <div id="detail"></div>
+</dialog>
+<div id="announce" class="sr" role="status"></div>
+</body>
+</html>
