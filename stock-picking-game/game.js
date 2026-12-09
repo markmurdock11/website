@@ -4,7 +4,6 @@ const money=c=>(c<0?'−':'')+'$'+(Math.abs(c)/100).toLocaleString('en-US',{mini
 const pct=v=>(v>=0?'+':'−')+Math.abs(v).toFixed(2)+'%';
 const color=v=>v>=0?'up':'down';
 const rate=v=>`<b class="${color(v)}">${pct(v)}</b>`;
-const pad=n=>String(n).padStart(2,'0');
 const read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const params=new URLSearchParams(location.search);
@@ -39,9 +38,24 @@ function speaker(){
   $('#sound').innerHTML=icon(sound?'speaker':'mute',19)+'<span>Sound '+(sound?'on':'off')+'</span>';
   $('#sound').setAttribute('aria-pressed',String(sound));
 }
-const clock=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'});
-function tick(){$('#clock').textContent=clock.format(new Date())+' ET'}
-tick();setInterval(tick,10000);speaker();
+speaker();
+const menu=$('#menu');
+document.addEventListener('click',e=>{
+  if(menu.open&&!e.target.closest('#menu summary')&&!e.target.closest('#sound')){
+    if(menu.contains(e.target))menu.querySelector('summary').focus();
+    menu.open=false;
+  }
+});
+document.addEventListener('focusin',e=>{
+  if(!menu.contains(e.target))menu.open=false;
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&menu.open){
+    menu.open=false;
+    menu.querySelector('summary').focus();
+  }
+});
+if(classroom)$('[data-action=classroom]').textContent='Class guide';
 $('#home').insertAdjacentHTML('afterbegin',icon('computer',26));
 $('#title').insertAdjacentHTML('afterbegin',icon('chart',26));
 $('[data-action=close]').innerHTML=icon('close',15);
@@ -55,32 +69,28 @@ function spark(s){
   const lo=Math.min(...b), hi=Math.max(...b);
   const points=b.map((v,i)=>(3+i*192/(b.length-1)).toFixed(1)+','+(40-Math.round((v-lo)/(hi-lo)*36))).join(' ');
   return `<svg class="spark ${color(s.past)}" viewBox="0 0 198 45" preserveAspectRatio="none" aria-hidden="true">
-    <defs><linearGradient id="g${s.ticker}" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity=".22"/><stop offset="1" stop-color="currentColor" stop-opacity=".02"/></linearGradient></defs>
-    <path d="M0 12H198M0 24H198M0 36H198" stroke="#dddce3" stroke-dasharray="2 4"/>
-    <polygon points="3,45 ${points} 195,45" fill="url(#g${s.ticker})"/>
     <polyline points="${points}" stroke="currentColor" stroke-width="2.2" vector-effect="non-scaling-stroke" stroke-linejoin="round" fill="none"/></svg>`;
 }
 function card(s){
-  const tip=classic?s.tip:'$1,000 invested at the start of '+(s.year-1)+' would now be worth '+money(Market.grow(100000,s.past))+'.';
+  const tip=classic?s.tip:'Last year, $1,000 became '+money(Market.grow(100000,s.past))+'.';
   return `<button class="stock" data-pick="${s.ticker}" aria-label="Buy ${s.label}, ${s.name}. ${s.year-1} return ${pct(s.past)}. ${tip}">
-    <span class="identity">${icon(s.ticker,48)}<span><strong>${s.label}</strong><small>${s.name}</small></span></span>
+    <span class="identity">${icon(s.ticker,40)}<strong>${s.name}</strong></span>
     <span class="quote">${spark(s)}<span class="past">${s.year-1} ${rate(s.past)}</span></span>
     <span class="tip">${tip}</span><span class="buy face">Buy ${s.label}</span>
   </button>`;
 }
 function scoreboard(last){
+  const balance=v=>money(v??Market.start).replace(/\.00$/,'');
   return `<div class="board">
-    <div><span>Your portfolio</span><strong>${money(last?.you??Market.start)}</strong></div>
-    <div><span>S&amp;P 500 fund</span><strong>${money(last?.index??Market.start)}</strong></div>
+    <div><span>Your portfolio</span><strong class="${balance(last?.you).length>11?'long':''}">${balance(last?.you)}</strong></div>
+    <div><span>S&amp;P 500 fund</span><strong>${balance(last?.index)}</strong></div>
   </div>`;
 }
 function choices(i,last){
   const year=rounds[i].year;
-  const note=last?`<button class="recap" data-action="history"><span>${last.year} &middot; ${last.label} ${rate(last.rate)} &nbsp; / &nbsp; S&amp;P 500 fund ${rate(last.fund)}</span>${icon('next',16)}</button>`
-    :`<p class="intro">It’s <b>January 2016.</b> You have <b>$10,000</b> and <b>10 years</b>. How much can you make?</p>`;
-  return `${note}<div class="label"><h2>Pick one stock for ${year}</h2></div>
+  const note=last&&!classroom&&read('kram.stock.quick')?`<p class="recap">${last.year} · ${last.label} ${rate(last.rate)} &nbsp; / &nbsp; Fund ${rate(last.fund)}</p>`:'';
+  return `${note}<h2 class="label">Pick a stock for ${year}</h2>
     <div class="cards">${rounds[i].offers.map(card).join('')}</div>
-    <div class="or">OR</div>
     <button class="hold face" data-pick="INDEX">${icon('sleep',24)}Do nothing <span>Stay in the S&amp;P 500</span></button>`;
 }
 const prompts=[
@@ -113,14 +123,14 @@ function review(i){
   const diff=r.you-Market.grow(r.before,r.fund);
   const change=r.you-r.before;
   const what=`You ${change<0?'lost':'made'} <b>${money(Math.abs(change))}</b> ${r.pick==='INDEX'?'in the fund':'on '+r.label}.`+
-    (diff?` With the fund, you’d have ended the year with <b>${money(Math.abs(diff))} ${diff<0?'more':'less'}</b>.`:'');
+    (diff?` The fund finished <b>${money(Math.abs(diff))} ${diff<0?'ahead':'behind'}</b> this year.`:'');
   return `<section class="review">
     <h2>${year} results</h2><p>${what}</p>
     <div class="ranking">${list.map(s=>`<div class="${s.ticker===r.pick?'chosen':''}">
       ${icon(s.ticker==='INDEX'?'bank':s.ticker,30)}
-      <span><strong>${s.label}</strong> ${s.ticker===r.pick?'<em>Your pick</em>':''}<small>${s.name}</small></span>
+      <span><strong>${s.name}</strong>${s.ticker===r.pick?'<em>Your pick</em>':''}</span>
       ${rate(s.rate)}<span>${money(Market.grow(r.before,s.rate))}</span></div>`).join('')}</div>
-    <small>Each row starts with your ${money(r.before)} at the beginning of ${year}.</small>
+    <small>Starting balance &nbsp; ${money(r.before)}</small>
     ${classroom?'<p class="prompt"><b>Discuss</b> &nbsp;'+(classic?prompts[i]:drawPrompts[i])+'</p>':''}
     <button class="face primary wide" data-action="next">${i===9?'See final score':'Continue to '+(year+1)} ${icon('next',18)}</button></section>`;
 }
@@ -147,26 +157,25 @@ function link(mode=seed,group=classroom){
 }
 function results(){
   const {stop,win,gap}=stats();
-  const when=!stop?'You held the fund for all ten years.':stop===10?'You were still picking stocks in 2025.':`Your last stock pick was in ${2015+stop}. You held the fund ${stop===9?'in 2025':'for the final '+(10-stop)+' years'}.`;
+  const when=!stop?'You held the fund for all ten years.':`Your last stock pick was in ${2015+stop}.`;
   const verdict=classic?(win?'You won by doing nothing.':'Doing nothing beat you.'):gap===0?'You tied the market.':win?'You beat the market.':'The market beat you.';
-  const explanation=classic?`<b>The trick was in the menu.</b> I looked up the results first, then offered you 30 stocks that trailed the fund in the year you could buy them. That’s <b>selection bias</b>. Doing nothing was the only way to win. In 2016, I left out Nvidia. It returned ${rate(Returns.NVDA[2016])} while the fund returned ${rate(Returns.SPY[2016])}.`:
-    `<b>This time the draw ignored returns.</b> You saw three random names each year from a small list of familiar companies. That list still leaves out most stocks, including many that disappeared. One decade can’t tell you how often a strategy will win.`;
+  const explanation=classic?`<b>I picked the losers.</b> Every stock I offered trailed the fund that year. That’s selection bias. Only doing nothing could win. In 2016, for example, I left out Nvidia (${rate(Returns.NVDA[2016])}). The fund returned ${rate(Returns.SPY[2016])}.`:
+    'This time the draw ignored returns. It still favored familiar companies, and one decade can’t tell you how often a strategy will win.';
   return `<section class="results">
     <div class="verdict">${icon(win?'trophy':'sleep',48)}<div><h2>${verdict}</h2>
     <p>${when} ${gap?'You finished <b>'+money(Math.abs(gap))+(gap>0?' behind':' ahead of')+'</b> the fund.':''}</p></div></div>
     ${chart(!gap)}
     <p class="reveal">${explanation}</p>
-    <details class="lab"><summary>What if I’d stopped picking earlier?</summary>
+    <details class="lab"><summary>What if I stopped picking earlier?</summary>
       <label for="stop" id="cut"></label>
       <input type="range" min="0" max="10" value="0" id="stop"><output id="whatif" for="stop"></output>
       <p>Even after you stop trading, earlier gains and losses change how many dollars earn the next year’s return.</p>
     </details>
     <details class="lab"><summary>Test yourself · 3 questions</summary><div id="quiz"></div></details>
-    <div class="actions"><button class="face" data-action="share">${icon('share',18)}Share score</button>
-      <button class="face" data-action="again">${icon('reset',18)}Replay</button></div>
+    <div class="secondary"><button data-action="share">Share score</button><button data-action="again">Replay</button></div>
     <div id="share-status" role="status"></div>
     <button class="face primary wide" data-action="rematch">${classic?'Try a random draw':'Draw new stocks'} ${icon('next',18)}</button>
-    <p class="fine">${classic?'Same decade. Three random companies each year. This time you can beat the fund.':'<a href="'+link(null)+'">Return to the original game</a>'}</p>
+    <p class="fine">${classic?'Same decade. Random stocks. This time you can beat the fund.':'<a href="'+link(null)+'">Return to the original game</a>'}</p>
   </section>`;
 }
 const questions=[
@@ -208,8 +217,7 @@ function whatIf(){
 function draw(moved=false){
   rows=Market.ledger(rounds,state.picks);save(key,state);
   const i=rows.length,last=rows[i-1],done=i===10&&!state.review,turn=i+(state.review?0:1);
-  $('#year').innerHTML=`<span>${done?'FINAL':'YEAR '+pad(turn)+' / 10'}</span><span class="segments" aria-hidden="true">${rounds.map((_,j)=>'<i class="'+(j<i?'full':j===i?'now':'')+'"></i>').join('')}</span>`;
-  $('#status').innerHTML='<i></i>'+(classroom?'Classroom · ':'')+(classic?'2016–2025':'Random draw')+'<span> &nbsp;·&nbsp; Historical returns</span>';
+  $('#year').textContent=done?'Final score':'Year '+turn+' of 10';
   $('#screen').innerHTML=scoreboard(last)+(done?results():state.review?review(i-1):choices(i,last));
   if(done){q=correct=0;quiz();whatIf();$('#stop').oninput=whatIf}
   if(moved){
@@ -227,9 +235,9 @@ function modal(title,body){
 const ok='<button class="face primary wide" data-action="close">Got it</button>';
 const anchor=(url,text)=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${text}</a>`;
 function help(){
-  modal('How to play',`<p>Start in January 2016 with <b>$10,000</b>. Finish 2025 with as much money as you can.</p>
-    <p><b>Buy one stock.</b> Your entire balance goes into that company for a year. You get a fresh choice every January.</p>
-    <p><b>Do nothing.</b> Leave the balance in SPY, a fund that follows the S&amp;P 500. You own small pieces of hundreds of large US companies. The second balance shows what you’d have if you stayed in SPY from day one.</p>
+  modal('How to play',`<p>Grow <b>$10,000</b> as much as you can from 2016 through 2025.</p>
+    <p><b>Buy one stock.</b> Invest your whole balance in one company until next January.</p>
+    <p><b>Do nothing.</b> Hold SPY, a fund that tracks the S&amp;P 500. The second balance shows what you’d have if you held it from day one.</p>
     <p>The charts show the previous year, each on its own scale. The percentages include reinvested dividends, the cash companies pay shareholders. Your balance can go down.</p>
     <p>Press 1–3 to buy, 4 to do nothing and Enter to advance after a result. Progress saves in this browser.</p>
     ${classroom?'':'<label class="check"><input id="quick" type="checkbox" '+(read('kram.stock.quick')?'checked':'')+'> Skip yearly results and play faster</label>'}
@@ -330,7 +338,7 @@ dialog.addEventListener('click',e=>{
   if(e.target===dialog&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))dialog.close();
 });
 document.addEventListener('keydown',e=>{
-  if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||dialog.open)return;
+  if(menu.open||e.repeat||e.ctrlKey||e.metaKey||e.altKey||dialog.open)return;
   if(e.key==='Enter'&&state.review&&!e.target.closest('button,a,summary')){e.preventDefault();next()}
   if(/^[1-4]$/.test(e.key)){
     const b=document.querySelectorAll('[data-pick]')[+e.key-1];
