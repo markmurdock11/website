@@ -1,242 +1,51 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#e5d5f1">
-  <title>Kram.bio — Mark Murdock</title>
-  <meta name="description" content="Mark Murdock—Kram to most people. Writing, work, and a personal media library.">
-  <link rel="canonical" href="https://kram.bio/">
-  <meta property="og:title" content="Kram.bio — Mark Murdock">
-  <meta property="og:description" content="Writing, work, and a personal media library.">
-  <meta property="og:url" content="https://kram.bio/">
-  <meta property="og:type" content="website">
-  <link rel="preload" href="home-arrival-v1.jpg" as="image">
-  <link rel="stylesheet" href="eras-shell.css?v=20261020c">
-  <script src="publication.js?v=20261117-projects" defer></script>
-  <script src="eras.js?v=20261020g" defer></script>
-  <style>
-    html, body { width: 100%; min-height: 100%; margin: 0; background: #e5d5f1; }
-    #knm-preview { width: 100%; height: 100svh; display: block; border: 0; visibility: hidden; background: #e5d5f1; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="concentrating intently on anything is very hard work.">
+<link rel="icon" href="/kram.jpg">
+<link rel="preload" href="/fonts/PlexRegular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/fonts/PlexBold.woff" as="font" type="font/woff" crossorigin>
+<title>Kram Not Mark</title>
+<link rel="canonical" href="https://kram.bio/">
+<meta name="author" content="Mark Murdock">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kram Not Mark">
+<meta property="og:title" content="Kram Not Mark">
+<meta property="og:description" content="concentrating intently on anything is very hard work.">
+<meta property="og:url" content="https://kram.bio/">
+<meta property="og:image" content="https://kram.bio/kram.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@kramnotmark">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/personal.css">
+<script defer src="/legacy.js"></script>
 </head>
 <body>
-  <iframe id="knm-preview" title="Kram.bio"></iframe>
-  <script>
-    (() => {
-      const pages = new Set(["home", "writing", "about"]);
-      const frame = document.querySelector("#knm-preview");
-      const requested = location.hash.slice(1);
-      const initialPage = requested === "inbox" ? "about" : requested === "media" ? "library" : (pages.has(requested) ? requested : "home");
-      if (requested === "inbox") history.replaceState(null, "", `${location.pathname}${location.search}#about`);
-      if (requested === "media") history.replaceState(null, "", `${location.pathname}${location.search}#library`);
-      frame.src = `site-core.html?v=20261020f${initialPage === "home" ? "" : `#${initialPage}`}`;
-
-      const scene = (name, inner = "") => `<div class="knm-scene knm-scene-${name}" aria-hidden="true">${inner}</div>`;
-
-      frame.addEventListener("load", () => {
-        const doc = frame.contentDocument;
-        const win = frame.contentWindow;
-        if (!doc || !win) return;
-
-        doc.documentElement.classList.add("knm-visual");
-        const stylesheet = doc.createElement("link");
-        stylesheet.rel = "stylesheet";
-        stylesheet.href = "site.css?v=20260828c";
-        doc.head.appendChild(stylesheet);
-
-        const pointLink = (link, page, label) => {
-          if (!link) return;
-          link.href = `#${page}`;
-          link.setAttribute("data-site-page", page);
-          if (label) link.textContent = label;
-        };
-
-        /* Identity and information architecture. */
-        const homeTitle = doc.querySelector(".kram-home-copy h1");
-        if (homeTitle) {
-          homeTitle.textContent = "KRAM";
-        }
-        const homeIdentity = doc.querySelector(".kram-home-identity");
-        if (homeIdentity) homeIdentity.textContent = "I'm Mark Murdock, but most people call me…";
-        const homeCredo = doc.querySelector(".kram-home-copy > p:not(.kram-home-identity)");
-        if (homeCredo) homeCredo.textContent = "my favorite thing is doing something for the first time.";
-
-        const headerWriting = doc.querySelector('.kram-site-head nav [data-site-page="writing"]');
-        const headerAbout = doc.querySelector('.kram-site-head nav [data-site-page="about"]');
-        pointLink(headerWriting, "writing", "portfolio");
-        doc.querySelector('.kram-site-head nav [data-site-page="media"]')?.remove();
-        if (headerWriting && headerAbout) headerWriting.before(headerAbout);
-        headerWriting?.insertAdjacentHTML("afterend", '<a href="#library" data-site-page="library">library</a>');
-
-        doc.querySelector(".kram-doors")?.remove();
-        doc.querySelector(".kram-newsletter-line")?.remove();
-
-        /* Archive: writing with a reason to click, then the full library. */
-        const writingView = doc.querySelector('[data-site-view="writing"]');
-        const writingTitle = writingView?.querySelector(".kram-page-head h1");
-        if (writingTitle) writingTitle.textContent = "portfolio";
-
-        const writingQuotes = new Map([
-          ["The Manifest Destiny of Space", "Optimism sees space not as a void, but a canvas."],
-          ["Unreality Reigns", "When I stop to think about how odd the world is, I can do nothing but describe it as an unreality."],
-          ["Crete", "It is weird how information seems to flow through my life like water over rock."],
-          ["Two Weeks in Liberia", "What followed changed my mind in ways I did not expect."]
-        ]);
-        const writingGlyphs = new Map([
-          ["The Manifest Destiny of Space", `<svg class="knm-writing-glyph" viewBox="0 0 54 54" aria-hidden="true"><circle class="knm-glyph-fill" cx="27" cy="27" r="10"/><ellipse cx="27" cy="27" rx="23" ry="10" transform="rotate(-18 27 27)"/><circle class="knm-glyph-dot" cx="47" cy="20" r="2.5"/></svg>`],
-          ["Unreality Reigns", `<svg class="knm-writing-glyph" viewBox="0 0 54 54" aria-hidden="true"><path d="M8 31 C8 11 29 10 31 26 C33 43 50 40 48 21"/><path d="M7 22 C18 42 35 41 46 15"/><circle class="knm-glyph-dot" cx="32" cy="27" r="2.5"/></svg>`],
-          ["Crete", `<svg class="knm-writing-glyph" viewBox="0 0 54 54" aria-hidden="true"><path d="M3 43 L13 34 L21 39 L30 22 L39 35 L51 27"/><path d="M3 43 H51"/><circle class="knm-glyph-sun" cx="40" cy="13" r="5"/></svg>`],
-          ["Two Weeks in Liberia", `<svg class="knm-writing-glyph" viewBox="0 0 54 54" aria-hidden="true"><path d="M7 48 C9 35 27 40 23 27 C19 15 39 20 45 6"/><circle cx="7" cy="48" r="2"/><circle class="knm-glyph-dot" cx="45" cy="6" r="3"/></svg>`]
-        ]);
-        writingView?.querySelectorAll(".kram-work-index a").forEach((link) => {
-          const title = link.querySelector("strong")?.textContent.trim();
-          if (title === "The Manifest Destiny of Space") {
-            link.href = "https://kramnotmark.substack.com/p/da-optimistic-space-time-continuum";
-          }
-          const quote = writingQuotes.get(title);
-          const glyph = writingGlyphs.get(title);
-          if (glyph) link.insertAdjacentHTML("afterbegin", glyph);
-          if (quote) link.insertAdjacentHTML("beforeend", `<q class="knm-writing-quote">${quote}</q>`);
-        });
-
-        const mediaView = doc.querySelector('[data-site-view="media"]');
-        const mediaExplorer = mediaView?.querySelector(".kram-media-explorer");
-        const professionalWriting = writingView?.querySelector(".kram-professional-writing");
-        if (writingView && mediaExplorer && professionalWriting) {
-          const recommendations = doc.createElement("section");
-          recommendations.className = "knm-archive-recommendations";
-          recommendations.id = "personal-media-library";
-          recommendations.setAttribute("aria-labelledby", "knm-recommendations-title");
-          recommendations.innerHTML = `
-            <div class="knm-archive-recommendations-art">
-              <img src="media-constellation-v1.jpg" alt="" loading="lazy" decoding="async">
-              <div class="knm-recommendations-copy">
-                <span id="knm-recommendations-title" role="heading" aria-level="1">my personal media library</span>
-              </div>
-            </div>`;
-          recommendations.appendChild(mediaExplorer);
-          professionalWriting.before(recommendations);
-        }
-        mediaView?.remove();
-
-        doc.querySelectorAll('[data-site-page="media"]').forEach((link) => pointLink(link, "writing"));
-
-        const homeHero = doc.querySelector(".kram-home-hero");
-        homeHero?.insertAdjacentHTML("beforeend", scene("home", `
-          <img class="knm-home-art" src="home-arrival-v1.jpg" alt="" decoding="async" fetchpriority="high">
-          <span class="knm-home-glow"></span>
-        `));
-        homeHero?.insertAdjacentHTML("beforeend", `<a class="knm-brand-sun-link" href="brand.html" target="_top" aria-label="Open the Kram visual system"><span>Kram visual system</span></a>`);
-
-        doc.querySelector(".kram-page-head-writing")?.insertAdjacentHTML("beforeend", scene("writing", `
-          <img class="knm-writing-art" src="writing-convergence-v1.jpg" alt="" loading="lazy" decoding="async">
-        `));
-
-        doc.querySelector(".kram-page-head-about")?.insertAdjacentHTML("beforeend", scene("about", `
-          <picture>
-            <source media="(max-width: 760px)" srcset="about-relay-mobile-v2.jpg">
-            <img class="knm-about-art" src="about-relay-v2.jpg" alt="" loading="lazy" decoding="async">
-          </picture>
-        `));
-
-        /* About: identity, path, work that shipped, and what is next. */
-        const aboutView = doc.querySelector('[data-site-view="about"]');
-        const aboutHead = aboutView?.querySelector(".kram-page-head-about");
-        const aboutIntro = aboutView?.querySelector(".kram-about-intro");
-        const aboutPath = aboutIntro?.querySelector(".kram-about-path");
-        const interests = aboutIntro?.querySelector(".kram-about-interests");
-        const receipts = aboutView?.querySelector(".kram-receipts");
-        const nowStrip = aboutView?.querySelector(".kram-now-strip");
-        const fragment = aboutView?.querySelector(".kram-personal-fragment");
-
-        if (aboutHead) {
-          const eyebrow = aboutHead.querySelector("h1");
-          if (eyebrow) eyebrow.textContent = "ABOUT";
-          aboutHead.insertAdjacentHTML("afterend", `<p class="knm-about-hero-statement">I'm a generalist across editorial, comms, social, product, and growth.</p>`);
-
-          const avatar = aboutHead.querySelector(".kram-about-avatar");
-          const avatarImage = avatar?.querySelector("img");
-          if (avatar && avatarImage) {
-            const avatarLink = doc.createElement("a");
-            avatarLink.href = "https://www.linkedin.com/in/mark-murdock-/";
-            avatarLink.target = "_blank";
-            avatarLink.rel = "noopener";
-            avatarLink.setAttribute("aria-label", "Mark Murdock on LinkedIn");
-            avatarImage.before(avatarLink);
-            avatarLink.appendChild(avatarImage);
-          }
-        }
-        aboutIntro?.querySelector(".kram-about-lede")?.remove();
-        aboutPath?.remove();
-        interests?.remove();
-        aboutIntro?.insertAdjacentHTML("beforeend", `
-          <section class="knm-belief-field" aria-labelledby="knm-belief-title">
-            <h2 class="knm-belief-label" id="knm-belief-title">In general, I believe…</h2>
-            <ol>
-              <li>friendship is the most important salve for scrolling.</li>
-              <li>life should be lived as if you get one shot at it.</li>
-              <li>grand romance is alive and well—and should be more consistently espoused.</li>
-              <li>fiat will eventually be replaced by an algorithmic flatcoin.</li>
-              <li>terraforming is probably the most interesting research frontier.</li>
-            </ol>
-            <aside class="knm-belief-interests" aria-labelledby="knm-interests-title">
-              <h3 id="knm-interests-title">Drawn to</h3>
-              <p>reading · travel · biotech · crypto · nuclear · space · <em>sunglasses</em></p>
-            </aside>
-          </section>`);
-
-        if (receipts) {
-          receipts.innerHTML = `
-            <h2 class="kram-receipt-heading">Experience</h2>
-            <div class="knm-career-relay">
-              <article class="knm-career-node">
-                <a class="knm-career-name" href="https://x.com/kramnotmark/status/2088356758083514494" target="_blank" rel="noopener">LayerZero</a>
-                <p>Narrative, comms &amp; social.</p>
-              </article>
-              <article class="knm-career-node">
-                <a class="knm-career-name" href="https://blog.li.fi/jumper-cryptos-everything-exchange-fa5611abccd1" target="_blank" rel="noopener">Jumper / LI.FI</a>
-                <p>Positioning &amp; launch.</p>
-              </article>
-              <article class="knm-career-node">
-                <a class="knm-career-name" href="https://unchainedcrypto.com/author/mmurdock/" target="_blank" rel="noopener">Unchained</a>
-                <p>Daily newsletter &amp; social.</p>
-              </article>
-            </div>`;
-        }
-
-        nowStrip?.remove();
-        fragment?.remove();
-
-        doc.addEventListener("click", (event) => {
-          if (doc.documentElement.dataset.erasAttached) return;
-          const link = event.target.closest?.("[data-site-page]");
-          if (!link) return;
-          const page = link.getAttribute("data-site-page") || "home";
-          window.setTimeout(() => {
-            history.replaceState(null, "", page === "home" ? location.pathname + location.search : `#${page}`);
-          }, 0);
-        }, true);
-
-        win.addEventListener("popstate", () => {
-          if (doc.documentElement.dataset.erasAttached) return;
-          const page = win.location.hash.slice(1) || "home";
-          history.replaceState(null, "", page === "home" ? location.pathname + location.search : `#${page}`);
-        });
-
-        stylesheet.addEventListener("load", () => { frame.style.visibility = "visible"; });
-        window.setTimeout(() => { frame.style.visibility = "visible"; }, 800);
-      });
-
-      window.addEventListener("hashchange", () => {
-        if (frame.contentDocument?.documentElement.dataset.erasAttached) return;
-        const requestedPage = location.hash.slice(1);
-        const page = requestedPage === "media" ? "writing" : (pages.has(requestedPage) ? requestedPage : "home");
-        if (!frame.contentWindow) return;
-        frame.contentWindow.location.hash = page === "home" ? "" : page;
-      });
-    })();
-  </script>
+<div class="personal">
+  <header class="intro">
+    <a class="name" href="/" aria-current="page" aria-label="Kram Not Mark, home">Kram Not Mark<img src="/kram.jpg" width="46" height="46" alt=""></a>
+    <nav aria-label="Main">
+      <a href="/writing/">Writing</a>
+      <a href="/tweets/">Tweets</a>
+      <a href="/artifacts/">Artifacts</a>
+      <a href="/about/">About</a>
+    </nav>
+  </header>
+  <main aria-label="Home">
+    <p class="quote">concentrating intently on anything is very hard work.</p>
+    <article class="birthday">
+      <h1>A Decade in a Year</h1>
+      <p>27 was a year I read the 9/10th of the Malazan Empire books; and also Infinite Jest, Anne Karenina, Jonathan Strange and Mr. Norrell. A year of fiction.</p>
+      <p>It was the year I ran my 1st, 2nd, 3rd and 4th half marathons. I quit my job. I proposed to the love of my life. I travelled. I lost money by not selling paper gains. I sent out wedding invites. I started eating at home.</p>
+      <p>I feel surrounded by love. There are more people in my life that I care for than I ever could have imagined. If I learned anything this year, it is that I spent decades living years when I could’ve been living decades every 12 months. And that is a mistake I will never make again.</p>
+      <p>More. Move. Live. Act. Love. Go.</p>
+      <p>I am astounded by all I get to experience on this wondrous planet.</p>
+      <p>Onto 28,<br>Kram</p>
+    </article>
+  </main>
+</div>
 </body>
 </html>
-

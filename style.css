@@ -1,0 +1,60 @@
+@font-face{font-family:Plex;src:url(/fonts/PlexRegular.woff) format('woff');font-weight:400;font-display:swap}
+@font-face{font-family:Plex;src:url(/fonts/PlexBold.woff) format('woff');font-weight:700;font-display:swap}
+@font-face{font-family:Plex;src:url(/fonts/PlexSemiBold.woff) format('woff');font-weight:600;font-display:swap}
+@font-face{font-family:Plex;src:url(/fonts/PlexItalic.woff) format('woff');font-style:italic;font-display:swap}
+:root{--red:#ec1d42;--black:#101010;--line:#e7e7e7;--mono:Plex,ui-monospace,"SFMono-Regular",Consolas,monospace;color:var(--black);background:#fff;font:16px/1.55 var(--mono);-webkit-text-size-adjust:100%;text-underline-offset:3px;scroll-padding-top:1.7rem}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,figure,ul,ol{margin:0}
+body{min-width:0;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+img,video{max-width:100%;display:block}
+a,button,input,select,summary{font:inherit;color:inherit}
+a,button,summary{cursor:pointer;touch-action:manipulation}
+a{color:inherit;text-decoration-thickness:1px}
+button{border:0;padding:0;background:none;text-align:inherit}
+button,input{border-radius:0}
+:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+.plain,.word,.profile-pic,.logotype{text-decoration:none}
+h1,h2,h3{font-weight:700;line-height:1.22;letter-spacing:-.045em}
+h1{font-size:clamp(1.88rem,5vw,2.38rem)}
+h2,h3{color:var(--red)}
+h2{font-size:1.33rem}
+h3{font-size:1.19rem}
+ul,ol{padding-left:1.35em}
+.folio{width:min(100% - 54px,720px);margin:clamp(42px,7.5vh,96px) auto 80px}
+.searchbar{display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--black);padding:12px 0}
+.searchbar input{border:0;width:100%;padding:0;background:transparent;appearance:none;outline:none;min-width:0;font-size:1rem}
+.searchbar input::-webkit-search-cancel-button{display:none}
+.searchbar button,.textlink{font-size:.875rem;text-decoration:underline}
+.searchbar:focus-within{border-color:var(--red)}
+.group-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:9px;gap:15px}
+.group-head button,.group-head a{font-size:.83rem;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+.meta{font-size:.875rem;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.025em}
+@media(hover:hover){a:hover,.textlink:hover,.group-head button:hover,.icon:hover,.searchbar button:hover{color:var(--red)}}
+.note{font-size:.94rem;margin-block:1.5rem}
+.foot{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:1.3rem;font-size:.88rem;margin-top:48px;border-top:1px solid var(--line);padding-top:20px}
+.utility{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;font-size:.89rem;padding:0 0 22px;border-bottom:1px solid var(--line);margin-bottom:38px}
+.utility .word{font-size:1.12rem;font-weight:bold;letter-spacing:-.05em}
+.read-head h1{letter-spacing:-.05em;text-wrap:balance;line-height:1.16}
+.read-head .subhead{margin:15px 0;font-size:1.045rem;text-wrap:pretty;line-height:1.45}
+.read-head .eyebrow,.eyebrow{margin-bottom:12px;color:var(--red);font-weight:bold;font-size:1.17rem}
+.read-head .meta{white-space:normal}
+.prose{margin-top:30px;letter-spacing:-.02em;line-height:1.73}
+.prose p,.prose ul,.prose ol,.prose blockquote{margin:0 0 1.1em}
+.prose h2,.prose h3,.prose h4,.prose h5,.prose h6{margin:1.7em 0 .75em;font-size:1.22rem;color:var(--red);letter-spacing:-.03em;line-height:1.38}
+.prose h2{font-size:1.36rem}
+.prose blockquote{padding:0 0 0 1rem;border-left:2px solid var(--red);margin-left:0}
+.prose details{font-size:.89rem;margin:1.8em 0}
+.prose details img{margin:1em auto;max-height:75vh;object-fit:contain}
+.prose hr{border:none;border-top:1px solid var(--line);margin-block:2.3rem}
+.prose a{overflow-wrap:anywhere}
+.prose a:hover{color:inherit;text-decoration-color:var(--red)}
+.prose :is(h2,h3,h4,h5,h6,li) p{margin-bottom:.35rem}
+@media(max-width:630px){
+ .folio{width:calc(100% - 40px);margin:38px auto 52px}
+ .utility{margin-bottom:28px;gap:8px;flex-wrap:nowrap}
+ .group-head{margin-bottom:7px}
+ h2{font-size:1.24rem}
+ .read-head h1{font-size:1.75rem}
+ .prose{letter-spacing:-.035em}
+}
