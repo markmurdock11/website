@@ -1,0 +1,74 @@
+.writing .lookup {
+  display:flex;
+  align-items:center;
+  gap:1rem;
+  border-bottom:1px solid #999;
+  padding-bottom:.45rem;
+  margin-bottom:2rem;
+}
+.writing .lookup:focus-within {border-color:var(--red)}
+.lookup input {
+  min-width:0;
+  width:100%;
+  border:none;
+  background:transparent;
+  padding:.25rem 0;
+  color:inherit;
+  outline:none;
+}
+.lookup input::placeholder {color:#606060;opacity:1}
+.writing output,.writing time,.writing small,.editions {
+  font-size:.875rem;
+  font-weight:400;
+  font-variant-numeric:tabular-nums;
+  letter-spacing:-.035em;
+  color:#606060;
+}
+.writing output,.writing time {white-space:nowrap}
+.writing small {margin-left:.25rem}
+.writing h2 {
+  position:sticky;
+  top:0;
+  background:white;
+  padding:.6rem 0;
+  margin:0;
+  z-index:1;
+}
+.writing ul {padding:0;list-style:none}
+.writing li {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) max-content;
+  align-items:baseline;
+  column-gap:1.5rem;
+  line-height:1.55;
+  letter-spacing:-.03em;
+  padding:.62rem 0;
+  scroll-margin-top:3rem;
+}
+.writing li>div>a {text-decoration:none;text-wrap:pretty}
+.writing a:focus-visible,.writing summary:focus-visible {text-underline-offset:4px}
+.writing a,.writing summary {scroll-margin-top:4rem}
+.editions {display:block;margin-top:.15rem}
+.editions a {text-decoration-color:#c6c6c6}
+.writing summary {
+  display:flex;
+  align-items:center;
+  min-height:44px;
+  padding:.35rem 0;
+  font-size:.9375rem;
+  list-style:none;
+  gap:.45rem;
+}
+.writing summary small {margin-left:auto;padding-left:.5rem}
+.writing li:not(:has(time)) {grid-template-columns:1fr}
+.writing summary::-webkit-details-marker {display:none}
+.writing summary::before {content:'+';color:var(--red);font-weight:700}
+.writing [open]>summary::before {content:'−'}
+.writing details ul {margin-bottom:1rem}
+@media(hover:hover){
+  .writing li a:hover,.writing summary:hover {color:inherit;text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:4px}
+}
+@media(max-width:36rem){
+  .writing li {grid-template-columns:1fr;gap:.15rem;line-height:1.48}
+  .writing .lookup {margin-bottom:1.25rem}
+}
